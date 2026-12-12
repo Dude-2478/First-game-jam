@@ -4,3 +4,4 @@ extends Control
 
 func _process(delta: float) -> void:
 	money_label.text = str(Game.money)
+	
