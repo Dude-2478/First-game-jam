@@ -7,5 +7,5 @@
 script = ExtResource("1_uwrxv")
 
 [node name="UI" parent="." unique_id=1253470048 instance=ExtResource("2_yqjtg")]
-offset_right = 640.0
-offset_bottom = 360.0
+
+[connection signal="gui_hide" from="." to="UI" method="_on_game_gui_hide"]

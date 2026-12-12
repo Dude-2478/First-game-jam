@@ -29,6 +29,7 @@ grow_horizontal = 0
 text = "TO-DO"
 
 [node name="TO-DO" type="PanelContainer" parent="." unique_id=1101359928]
+visible = false
 layout_mode = 1
 anchors_preset = 13
 anchor_left = 0.5
@@ -56,3 +57,5 @@ layout_mode = 2
 
 [node name="Label" type="Label" parent="TO-DO/VBoxContainer/HBoxContainer" unique_id=487571615]
 layout_mode = 2
+
+[connection signal="pressed" from="TO-DO Button" to="." method="_on_todo_button_pressed"]
