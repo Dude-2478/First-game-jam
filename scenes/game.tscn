@@ -2,10 +2,20 @@
 
 [ext_resource type="Script" uid="uid://bxr2sd3eu3wpa" path="res://scripts/game.gd" id="1_uwrxv"]
 [ext_resource type="PackedScene" uid="uid://cf6promqec8b5" path="res://scenes/ui.tscn" id="2_yqjtg"]
+[ext_resource type="PackedScene" uid="uid://bcrnu5e5cs7xe" path="res://scenes/day_night_cycle.tscn" id="3_lnu2h"]
+[ext_resource type="Texture2D" uid="uid://d257ffddlidy4" path="res://icon.svg" id="4_lbhrr"]
 
 [node name="game" type="Node" unique_id=643882339]
 script = ExtResource("1_uwrxv")
 
-[node name="UI" parent="." unique_id=1253470048 instance=ExtResource("2_yqjtg")]
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1404009166]
+position = Vector2(315, 165)
+texture = ExtResource("4_lbhrr")
 
-[connection signal="gui_hide" from="." to="UI" method="_on_game_gui_hide"]
+[node name="DayNightCycle" parent="." unique_id=1144149398 instance=ExtResource("3_lnu2h")]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=988379909]
+
+[node name="UI" parent="CanvasLayer" unique_id=1253470048 instance=ExtResource("2_yqjtg")]
+
+[connection signal="gui_hide" from="." to="CanvasLayer/UI" method="_on_game_gui_hide"]

@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://bcrnu5e5cs7xe"]
+
+[ext_resource type="Script" uid="uid://bt1oc1t83n5ei" path="res://scripts/day_night_cycle.gd" id="1_e4bus"]
+
+[node name="DayNightCycle" type="CanvasModulate" unique_id=1144149398]
+script = ExtResource("1_e4bus")
+
+[node name="DayNightCycleUI" type="CanvasLayer" parent="." unique_id=1336002831]
+
+[node name="TextureRect" type="TextureRect" parent="DayNightCycleUI" unique_id=1683058407]
+offset_top = 25.0
+offset_right = 40.0
+offset_bottom = 65.0
+
+[node name="Time" type="Label" parent="DayNightCycleUI" unique_id=1868725545]
+offset_top = 66.0
+offset_right = 40.0
+offset_bottom = 89.0
+horizontal_alignment = 1

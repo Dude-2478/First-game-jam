@@ -3,6 +3,13 @@
 [ext_resource type="Script" uid="uid://bh4tby2ryctu1" path="res://scripts/ui.gd" id="1_nt7q6"]
 [ext_resource type="Texture2D" uid="uid://d257ffddlidy4" path="res://icon.svg" id="2_x4jx1"]
 
+[sub_resource type="InputEventKey" id="InputEventKey_x4jx1"]
+device = -1
+keycode = 4194305
+
+[sub_resource type="Shortcut" id="Shortcut_yev5y"]
+events = [SubResource("InputEventKey_x4jx1")]
+
 [node name="UI" type="Control" unique_id=1253470048]
 layout_mode = 3
 anchors_preset = 15
@@ -15,8 +22,10 @@ script = ExtResource("1_nt7q6")
 
 [node name="Money!!!" type="Label" parent="." unique_id=315522730]
 layout_mode = 1
-offset_right = 89.0
-offset_bottom = 23.0
+offset_left = 25.0
+offset_right = 115.0
+offset_bottom = 25.0
+horizontal_alignment = 1
 
 [node name="TO-DO Button" type="Button" parent="." unique_id=1326210008]
 layout_mode = 1
@@ -26,7 +35,7 @@ anchor_right = 1.0
 offset_left = -40.0
 offset_bottom = 40.0
 grow_horizontal = 0
-text = "TO-DO"
+text = "T-D"
 
 [node name="TO-DO" type="PanelContainer" parent="." unique_id=1101359928]
 visible = false
@@ -57,5 +66,11 @@ layout_mode = 2
 
 [node name="Label" type="Label" parent="TO-DO/VBoxContainer/HBoxContainer" unique_id=487571615]
 layout_mode = 2
+
+[node name="Pause" type="Button" parent="." unique_id=832886905]
+layout_mode = 0
+offset_right = 25.0
+offset_bottom = 25.0
+shortcut = SubResource("Shortcut_yev5y")
 
 [connection signal="pressed" from="TO-DO Button" to="." method="_on_todo_button_pressed"]
