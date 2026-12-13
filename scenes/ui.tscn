@@ -67,7 +67,7 @@ layout_mode = 2
 [node name="Label" type="Label" parent="TO-DO/VBoxContainer/HBoxContainer" unique_id=487571615]
 layout_mode = 2
 
-[node name="Pause" type="Button" parent="." unique_id=832886905]
+[node name="Pause Button" type="Button" parent="." unique_id=832886905]
 layout_mode = 0
 offset_right = 25.0
 offset_bottom = 25.0

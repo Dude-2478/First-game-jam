@@ -1,7 +1,7 @@
 extends CanvasModulate
 
-@onready var day_night_symbol := $CanvasLayer/TextureRect
-@onready var time := $CanvasLayer/Time
+@onready var day_night_symbol := $DayNightCycleUI/TextureRect
+@onready var time := $DayNightCycleUI/Time
 
 @export var hours_per_daytime: int = 24
 @export var hours_per_nighttime: int = 24

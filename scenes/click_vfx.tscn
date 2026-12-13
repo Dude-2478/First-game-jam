@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://d0wiajbeunprf"]
+
+[ext_resource type="Script" uid="uid://ccfmavstkx5uv" path="res://scripts/click_vfx.gd" id="1_sfape"]
+
+[node name="ClickVFX" type="Label" unique_id=1801825660]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_sfape")
