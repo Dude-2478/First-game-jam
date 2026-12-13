@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://bxr2sd3eu3wpa" path="res://scripts/game.gd" id="1_uwrxv"]
 [ext_resource type="PackedScene" uid="uid://cf6promqec8b5" path="res://scenes/ui.tscn" id="2_yqjtg"]
 
-[node name="game" type="Node2D" unique_id=431181259]
+[node name="game" type="Node" unique_id=643882339]
 script = ExtResource("1_uwrxv")
 
 [node name="UI" parent="." unique_id=1253470048 instance=ExtResource("2_yqjtg")]

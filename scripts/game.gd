@@ -1,4 +1,4 @@
-extends Node2D
+extends Node
 
 signal gui_hide
 
