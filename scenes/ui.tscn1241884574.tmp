@@ -1,0 +1,89 @@
+[gd_scene format=3 uid="uid://cf6promqec8b5"]
+
+[ext_resource type="Script" uid="uid://bh4tby2ryctu1" path="res://scripts/ui.gd" id="1_nt7q6"]
+[ext_resource type="Texture2D" uid="uid://d257ffddlidy4" path="res://icon.svg" id="2_x4jx1"]
+[ext_resource type="Texture2D" uid="uid://stjxyx65a5kd" path="res://textures/Pause Icon.png" id="3_yev5y"]
+
+[sub_resource type="InputEventKey" id="InputEventKey_x4jx1"]
+device = -1
+keycode = 4194305
+
+[sub_resource type="Shortcut" id="Shortcut_yev5y"]
+events = [SubResource("InputEventKey_x4jx1")]
+
+[node name="UI" type="Control" unique_id=1253470048]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_nt7q6")
+
+[node name="Money!!!" type="Label" parent="." unique_id=315522730]
+layout_mode = 1
+offset_left = 25.0
+offset_right = 115.0
+offset_bottom = 25.0
+horizontal_alignment = 1
+
+[node name="TO-DO Button" type="Button" parent="." unique_id=1326210008]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -40.0
+offset_bottom = 40.0
+grow_horizontal = 0
+text = "T-D"
+
+[node name="TO-DO" type="PanelContainer" parent="." unique_id=1101359928]
+visible = false
+layout_mode = 1
+anchors_preset = 13
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -120.0
+offset_top = 20.0
+offset_right = 120.0
+offset_bottom = -20.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TextureRect" type="TextureRect" parent="TO-DO" unique_id=1703702317]
+layout_mode = 2
+texture = ExtResource("2_x4jx1")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="TO-DO" unique_id=997826022]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="TO-DO/VBoxContainer" unique_id=1302166326]
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="TO-DO/VBoxContainer/HBoxContainer" unique_id=1221875510]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="TO-DO/VBoxContainer/HBoxContainer" unique_id=487571615]
+layout_mode = 2
+
+[node name="Pause Button" type="Button" parent="." unique_id=832886905]
+texture_filter = 1
+layout_mode = 0
+offset_right = 25.0
+offset_bottom = 25.0
+shortcut = SubResource("Shortcut_yev5y")
+icon = ExtResource("3_yev5y")
+flat = true
+
+[node name="Pause Menu" type="PanelContainer" parent="." unique_id=346416892]
+visible = false
+layout_mode = 0
+offset_left = 220.0
+offset_top = 37.0
+offset_right = 397.0
+offset_bottom = 330.0
+
+[connection signal="pressed" from="TO-DO Button" to="." method="_on_todo_button_pressed"]
+[connection signal="pressed" from="Pause Button" to="." method="_on_pause_button_pressed"]
