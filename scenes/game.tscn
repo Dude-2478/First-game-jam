@@ -2,7 +2,10 @@
 
 [ext_resource type="Script" uid="uid://bxr2sd3eu3wpa" path="res://scripts/game.gd" id="1_uwrxv"]
 [ext_resource type="PackedScene" uid="uid://cf6promqec8b5" path="res://scenes/ui.tscn" id="2_yqjtg"]
+[ext_resource type="Texture2D" uid="uid://dyrakasjp3e73" path="res://textures/Houses_backs1.png" id="3_lbhrr"]
 [ext_resource type="PackedScene" uid="uid://bcrnu5e5cs7xe" path="res://scenes/day_night_cycle.tscn" id="3_lnu2h"]
+[ext_resource type="Texture2D" uid="uid://cstpg0ie4g7ci" path="res://textures/Night_lights_backs1.png" id="3_p57ef"]
+[ext_resource type="Texture2D" uid="uid://r102vir7hh" path="res://textures/higway_backs1.png" id="4_iywne"]
 
 [node name="game" type="Node2D" unique_id=1160171888]
 script = ExtResource("1_uwrxv")
@@ -12,13 +15,29 @@ seconds_per_hour = 1.0
 
 [node name="Background" type="Node2D" parent="." unique_id=1081270176]
 
-[node name="Sprite2D" type="Sprite2D" parent="Background" unique_id=665357486]
+[node name="Houses" type="Sprite2D" parent="Background" unique_id=665357486]
+texture_filter = 1
+position = Vector2(320, 180)
+scale = Vector2(2, 2)
+texture = ExtResource("3_lbhrr")
 
-[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=988379909]
+[node name="Highway" type="Sprite2D" parent="Background" unique_id=2091983311]
+texture_filter = 1
+position = Vector2(320, 180)
+scale = Vector2(2, 2)
+texture = ExtResource("4_iywne")
 
-[node name="UI" parent="CanvasLayer" unique_id=1253470048 instance=ExtResource("2_yqjtg")]
+[node name="Sprite2D" type="Sprite2D" parent="Background" unique_id=220059477]
+texture_filter = 1
+position = Vector2(320, 180)
+scale = Vector2(2, 2)
+texture = ExtResource("3_p57ef")
 
-[node name="VFX" type="Node" parent="CanvasLayer" unique_id=1447174170]
+[node name="CanvasLayer" type="CanvasLayer" parent="Background" unique_id=988379909]
 
-[connection signal="cash_update" from="." to="CanvasLayer/UI" method="_on_game_cash_update"]
-[connection signal="gui_hide" from="." to="CanvasLayer/UI" method="_on_game_gui_hide"]
+[node name="UI" parent="Background/CanvasLayer" unique_id=1253470048 instance=ExtResource("2_yqjtg")]
+
+[node name="VFX" type="Node" parent="Background/CanvasLayer" unique_id=1447174170]
+
+[connection signal="cash_update" from="." to="Background/CanvasLayer/UI" method="_on_game_cash_update"]
+[connection signal="gui_hide" from="." to="Background/CanvasLayer/UI" method="_on_game_gui_hide"]
