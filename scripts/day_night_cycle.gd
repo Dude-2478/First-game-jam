@@ -1,5 +1,7 @@
 extends CanvasModulate
 
+signal daytime_change(time_of_day)
+
 @onready var day_night_symbol := $DayNightCycleUI/TextureRect
 @onready var time := $DayNightCycleUI/Time
 
@@ -15,6 +17,8 @@ extends CanvasModulate
 var time_in_hours: float = 0.0
 var total_day_length: float = 24.0
 
+var time_of_day := true
+
 func _ready():
 	time_in_hours = fmod(starting_hour, total_day_length)
 
@@ -23,12 +27,25 @@ func _process(delta: float):
 	time_in_hours = fmod(time_in_hours, total_day_length)
 	
 	var blend_factor: float = 0.0
+	
 	if time_in_hours < hours_per_daytime:
 		var t = time_in_hours / hours_per_daytime
 		blend_factor = sin(t * PI )
+		
 	else:
 		var t = (time_in_hours - hours_per_daytime) / hours_per_nighttime
 		blend_factor = sin(t * PI)
+		
+	
+	if time_in_hours >= 6 and time_in_hours <= 18: 
+		if time_of_day != true:
+			time_of_day = true
+			daytime_change.emit(time_of_day)
+	else:
+		if time_of_day != false:
+			time_of_day = false
+			daytime_change.emit(time_of_day)
+	
 	
 	color = night_color.lerp(day_color, blend_factor)
 	

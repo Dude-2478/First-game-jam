@@ -15,6 +15,10 @@ seconds_per_hour = 1.0
 
 [node name="Background" type="Node2D" parent="." unique_id=1081270176]
 
+[node name="Sprite2D" type="Sprite2D" parent="Background" unique_id=157163447]
+position = Vector2(320, 180)
+scale = Vector2(2, 2)
+
 [node name="Houses" type="Sprite2D" parent="Background" unique_id=665357486]
 texture_filter = 1
 position = Vector2(320, 180)
@@ -27,17 +31,21 @@ position = Vector2(320, 180)
 scale = Vector2(2, 2)
 texture = ExtResource("4_iywne")
 
-[node name="Sprite2D" type="Sprite2D" parent="Background" unique_id=220059477]
+[node name="Interactable" type="Node2D" parent="." unique_id=148482326]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=988379909]
+
+[node name="Lights" type="Sprite2D" parent="CanvasLayer" unique_id=220059477]
+visible = false
 texture_filter = 1
 position = Vector2(320, 180)
 scale = Vector2(2, 2)
 texture = ExtResource("3_p57ef")
 
-[node name="CanvasLayer" type="CanvasLayer" parent="Background" unique_id=988379909]
+[node name="UI" parent="CanvasLayer" unique_id=1253470048 instance=ExtResource("2_yqjtg")]
 
-[node name="UI" parent="Background/CanvasLayer" unique_id=1253470048 instance=ExtResource("2_yqjtg")]
+[node name="VFX" type="Node" parent="CanvasLayer" unique_id=1447174170]
 
-[node name="VFX" type="Node" parent="Background/CanvasLayer" unique_id=1447174170]
-
-[connection signal="cash_update" from="." to="Background/CanvasLayer/UI" method="_on_game_cash_update"]
-[connection signal="gui_hide" from="." to="Background/CanvasLayer/UI" method="_on_game_gui_hide"]
+[connection signal="cash_update" from="." to="CanvasLayer/UI" method="_on_game_cash_update"]
+[connection signal="gui_hide" from="." to="CanvasLayer/UI" method="_on_game_gui_hide"]
+[connection signal="daytime_change" from="DayNightCycle" to="." method="_on_day_night_cycle_daytime_change"]

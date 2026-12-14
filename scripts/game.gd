@@ -20,3 +20,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		vfx.add_child(click_vfx)
 		gui_hide.emit()
 		cash_update.emit(cash)
+
+
+func _on_day_night_cycle_daytime_change(day_time: Variant) -> void:
+	$CanvasLayer/Lights.visible = not day_time
