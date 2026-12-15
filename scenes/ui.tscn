@@ -2,9 +2,11 @@
 
 [ext_resource type="Script" uid="uid://bh4tby2ryctu1" path="res://scripts/ui.gd" id="1_nt7q6"]
 [ext_resource type="Texture2D" uid="uid://bk5ehk2x3rhas" path="res://textures/To-Do list.png" id="2_gdt2y"]
+[ext_resource type="FontFile" uid="uid://c6b5qntq1m3v7" path="res://fonts/BoldPixels.ttf" id="2_ktti3"]
 [ext_resource type="Texture2D" uid="uid://d257ffddlidy4" path="res://icon.svg" id="2_x4jx1"]
 [ext_resource type="Texture2D" uid="uid://baja7mknyljia" path="res://textures/sky_day_backs1.png" id="3_8dubc"]
-[ext_resource type="Texture2D" uid="uid://bnbr8ur32gkbu" path="res://textures/bulletin board_backs1.png" id="5_wm3ai"]
+[ext_resource type="Texture2D" uid="uid://dxj1gjgkepurd" path="res://textures/banknote.png" id="3_cgfq5"]
+[ext_resource type="Texture2D" uid="uid://stjxyx65a5kd" path="res://textures/Pause Icon.png" id="6_8dubc"]
 
 [node name="UI" type="Control" unique_id=1253470048]
 layout_mode = 3
@@ -16,12 +18,26 @@ grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("1_nt7q6")
 
-[node name="Money!!!" type="Label" parent="." unique_id=315522730]
-layout_mode = 1
-offset_left = 25.0
-offset_right = 115.0
-offset_bottom = 25.0
+[node name="Cash counter" type="HBoxContainer" parent="." unique_id=1886410346]
+layout_mode = 0
+offset_left = 33.0
+offset_right = 83.0
+offset_bottom = 33.0
+
+[node name="Money!!!" type="Label" parent="Cash counter" unique_id=315522730]
+texture_filter = 1
+layout_mode = 2
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.85882354)
+theme_override_fonts/font = ExtResource("2_ktti3")
+theme_override_font_sizes/font_size = 24
+text = "0"
 horizontal_alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="Cash counter" unique_id=1333575612]
+texture_filter = 1
+layout_mode = 2
+texture = ExtResource("3_cgfq5")
+stretch_mode = 3
 
 [node name="TO-DO" type="PanelContainer" parent="." unique_id=1101359928]
 visible = false
@@ -53,10 +69,9 @@ layout_mode = 2
 [node name="Label" type="Label" parent="TO-DO/VBoxContainer/HBoxContainer" unique_id=487571615]
 layout_mode = 2
 
-[node name="BulletinBoard Menu" type="PanelContainer" parent="." unique_id=502135685]
+[node name="BulletinBoard Menu" type="PanelContainer" parent="." unique_id=73013643]
 visible = false
-layout_mode = 1
-anchors_preset = 8
+layout_mode = 0
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
@@ -68,50 +83,50 @@ offset_bottom = 80.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="VBoxContainer" type="VBoxContainer" parent="BulletinBoard Menu" unique_id=375573126]
+[node name="VBoxContainer" type="VBoxContainer" parent="BulletinBoard Menu" unique_id=1959124625]
 layout_mode = 2
 
-[node name="Label" type="TextureRect" parent="BulletinBoard Menu/VBoxContainer" unique_id=1518109583]
+[node name="Label" type="TextureRect" parent="BulletinBoard Menu/VBoxContainer" unique_id=1344994260]
 layout_mode = 2
 size_flags_vertical = 3
 texture = ExtResource("3_8dubc")
 expand_mode = 1
 
-[node name="HBoxContainer" type="HBoxContainer" parent="BulletinBoard Menu/VBoxContainer" unique_id=339122871]
+[node name="HBoxContainer" type="HBoxContainer" parent="BulletinBoard Menu/VBoxContainer" unique_id=1430507774]
 layout_mode = 2
 size_flags_vertical = 3
 size_flags_stretch_ratio = 2.0
 
-[node name="TextureRect" type="TextureRect" parent="BulletinBoard Menu/VBoxContainer/HBoxContainer" unique_id=1083974961]
+[node name="TextureRect" type="TextureRect" parent="BulletinBoard Menu/VBoxContainer/HBoxContainer" unique_id=1248899334]
 layout_mode = 2
 size_flags_horizontal = 3
 texture = ExtResource("2_x4jx1")
 expand_mode = 1
 
-[node name="Label" type="Label" parent="BulletinBoard Menu/VBoxContainer/HBoxContainer" unique_id=2082426745]
+[node name="Label" type="Label" parent="BulletinBoard Menu/VBoxContainer/HBoxContainer" unique_id=312073260]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 1
 size_flags_stretch_ratio = 2.0
 text = "Click upgrade"
 
-[node name="Button" type="Button" parent="BulletinBoard Menu/VBoxContainer/HBoxContainer" unique_id=1190763476]
+[node name="Button" type="Button" parent="BulletinBoard Menu/VBoxContainer/HBoxContainer" unique_id=2132190011]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 17
 
-[node name="HBoxContainer2" type="HBoxContainer" parent="BulletinBoard Menu/VBoxContainer" unique_id=1559608684]
+[node name="HBoxContainer2" type="HBoxContainer" parent="BulletinBoard Menu/VBoxContainer" unique_id=133119345]
 layout_mode = 2
 size_flags_vertical = 3
 size_flags_stretch_ratio = 2.0
 
-[node name="TextureRect" type="TextureRect" parent="BulletinBoard Menu/VBoxContainer/HBoxContainer2" unique_id=1844539553]
+[node name="TextureRect" type="TextureRect" parent="BulletinBoard Menu/VBoxContainer/HBoxContainer2" unique_id=1790170144]
 layout_mode = 2
 size_flags_horizontal = 3
 texture = ExtResource("2_x4jx1")
 expand_mode = 1
 
-[node name="Label" type="Label" parent="BulletinBoard Menu/VBoxContainer/HBoxContainer2" unique_id=553567064]
+[node name="Label" type="Label" parent="BulletinBoard Menu/VBoxContainer/HBoxContainer2" unique_id=1538651358]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 1
@@ -119,7 +134,7 @@ size_flags_stretch_ratio = 2.0
 text = "Auto-click
 Upgrade"
 
-[node name="Button" type="Button" parent="BulletinBoard Menu/VBoxContainer/HBoxContainer2" unique_id=1999199453]
+[node name="Button" type="Button" parent="BulletinBoard Menu/VBoxContainer/HBoxContainer2" unique_id=788898616]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 17
@@ -136,15 +151,49 @@ grow_horizontal = 0
 icon = ExtResource("2_gdt2y")
 flat = true
 
-[node name="BulletinBoard Button" type="Button" parent="." unique_id=1436036078]
+[node name="Pause Button" type="Button" parent="." unique_id=79955923]
 texture_filter = 1
-layout_mode = 0
-offset_left = 348.0
-offset_top = 274.0
-offset_right = 426.0
-offset_bottom = 332.0
-icon = ExtResource("5_wm3ai")
+layout_mode = 1
+offset_right = 16.0
+offset_bottom = 16.0
+icon = ExtResource("6_8dubc")
 flat = true
 
+[node name="Pause Menu" type="Panel" parent="." unique_id=128229907]
+process_mode = 3
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -120.0
+offset_top = -150.0
+offset_right = 120.0
+offset_bottom = 150.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Resume Button" type="Button" parent="Pause Menu" unique_id=119745559]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 45.0
+offset_bottom = 76.0
+grow_horizontal = 2
+text = "Resume"
+
+[node name="Label" type="Label" parent="Pause Menu" unique_id=1785927281]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 23.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 32
+text = "Paused"
+horizontal_alignment = 1
+
 [connection signal="pressed" from="TO-DO Button" to="." method="_on_todo_button_pressed"]
-[connection signal="pressed" from="BulletinBoard Button" to="." method="_on_bulletin_board_button_pressed"]
+[connection signal="pressed" from="Pause Button" to="." method="_on_pause_button_pressed"]
+[connection signal="pressed" from="Pause Menu/Resume Button" to="." method="_on_resume_button_pressed"]

@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://d0wiajbeunprf"]
 
 [ext_resource type="Script" uid="uid://ccfmavstkx5uv" path="res://scripts/click_vfx.gd" id="1_sfape"]
+[ext_resource type="FontFile" uid="uid://c6b5qntq1m3v7" path="res://fonts/BoldPixels.ttf" id="2_itfrg"]
 
 [sub_resource type="Animation" id="Animation_sfape"]
 resource_name = "+money_vfx"
@@ -39,13 +40,17 @@ _data = {
 &"RESET": SubResource("Animation_itfrg")
 }
 
-[node name="ClickVFX" type="Label" unique_id=1801825660]
+[node name="ClickVFX" type="Label" unique_id=1360296318]
 modulate = Color(1, 1, 1, 0)
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
+texture_filter = 1
+offset_right = 16.0
+offset_bottom = 31.0
+theme_override_colors/font_color = Color(0.3019608, 0.99215686, 0.45490196, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.8784314)
+theme_override_fonts/font = ExtResource("2_itfrg")
+theme_override_font_sizes/font_size = 18
+text = "+1
+"
 script = ExtResource("1_sfape")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1210246777]

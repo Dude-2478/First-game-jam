@@ -1,29 +1,38 @@
 extends Control
 
-@onready var money_label := $"Money!!!"
+@onready var money_label := $"Cash counter/Money!!!"
 @onready var TO_DO_list := $"TO-DO"
 @onready var TO_DO_button := $"TO-DO Button"
-@onready var bulletin_board_button := $"BulletinBoard Button"
 @onready var bulletin_board_menu := $"BulletinBoard Menu"
+@onready var pause_button: Button = $"Pause Button"
+@onready var pause_menu: Panel = $"Pause Menu"
 
-func _on_game_cash_update(cash: Variant) -> void:
-	money_label.text = str(cash)
+var cash := 0:
+	set(cash):
+		money_label.text = str(cash)
 
 func _on_todo_button_pressed() -> void:
 	TO_DO_list.show()
 	
 	TO_DO_button.disabled = true
-	bulletin_board_button.disabled = true
-
+	
 func _on_game_gui_hide() -> void:
 	TO_DO_list.hide()
 	bulletin_board_menu.hide()
 	
 	TO_DO_button.disabled = false
-	bulletin_board_button.disabled = false
 
-func _on_bulletin_board_button_pressed() -> void:
+func _on_pause_button_pressed() -> void:
+	get_tree().paused = true
+	pause_menu.show()
+	pause_button.hide()
+
+func _on_resume_button_pressed() -> void:
+	get_tree().paused = false
+	pause_menu.hide()
+	pause_button.show()
+
+func _on_bulletin_board_pressed() -> void:
 	bulletin_board_menu.show()
 	
 	TO_DO_button.disabled = true
-	bulletin_board_button.disabled = true

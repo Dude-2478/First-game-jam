@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://duy8ii1bwakj1"]
+
+[ext_resource type="Texture2D" uid="uid://bnbr8ur32gkbu" path="res://textures/bulletin board_backs1.png" id="1_cf0hf"]
+
+[node name="BulletinBoard" type="Button" unique_id=1578264375]
+texture_filter = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = -562.0
+offset_bottom = -302.0
+grow_horizontal = 2
+grow_vertical = 2
+icon = ExtResource("1_cf0hf")
+flat = true
