@@ -26,6 +26,7 @@ sprite_frames = SubResource("SpriteFrames_nh2m4")
 script = ExtResource("1_nh2m4")
 
 [node name="Area2D" type="Area2D" parent="." unique_id=411667419]
+input_pickable = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=2084365619]
 shape = SubResource("RectangleShape2D_abqhh")
