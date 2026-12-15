@@ -21,4 +21,12 @@ func _process(delta:float):
 	else:
 		velocity = (Vector2(672, position.y) - position).normalized()
 	
+	if interest >= max_interest and (velocity * delta * SPEED).length() > (Vector2(320, 320) - position).length():
+		position = Vector2(320,320)
+		hide()
+	elif (velocity * delta * SPEED).length() > (Vector2(672, position.y) - position).length():
+		position = Vector2(672, position.y)
+		queue_free()
+		
+	
 	position += velocity * delta * SPEED

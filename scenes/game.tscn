@@ -13,6 +13,21 @@
 process_mode = 1
 script = ExtResource("1_uwrxv")
 
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=988379909]
+
+[node name="Lights" type="Sprite2D" parent="CanvasLayer" unique_id=220059477]
+visible = false
+texture_filter = 1
+position = Vector2(320, 180)
+scale = Vector2(2, 2)
+texture = ExtResource("3_p57ef")
+metadata/_edit_lock_ = true
+
+[node name="UI" parent="CanvasLayer" unique_id=1253470048 instance=ExtResource("2_yqjtg")]
+metadata/_edit_lock_ = true
+
+[node name="VFX" type="Node" parent="CanvasLayer" unique_id=1447174170]
+
 [node name="DayNightCycle" parent="." unique_id=1144149398 instance=ExtResource("3_lnu2h")]
 process_mode = 1
 seconds_per_hour = 0.1
@@ -44,29 +59,15 @@ offset_left = 348.0
 offset_top = 271.0
 offset_right = -214.0
 offset_bottom = -31.0
+metadata/_edit_use_anchors_ = true
 
-[node name="NPCSpawner" type="Node" parent="." unique_id=564334023]
+[node name="NPCSpawner" type="Node2D" parent="." unique_id=54622745]
 process_mode = 1
 script = ExtResource("6_0tnpc")
 
 [node name="Timer" type="Timer" parent="NPCSpawner" unique_id=568230236]
 wait_time = 3.0
 autostart = true
-
-[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=988379909]
-
-[node name="Lights" type="Sprite2D" parent="CanvasLayer" unique_id=220059477]
-visible = false
-texture_filter = 1
-position = Vector2(320, 180)
-scale = Vector2(2, 2)
-texture = ExtResource("3_p57ef")
-metadata/_edit_lock_ = true
-
-[node name="UI" parent="CanvasLayer" unique_id=1253470048 instance=ExtResource("2_yqjtg")]
-metadata/_edit_lock_ = true
-
-[node name="VFX" type="Node" parent="CanvasLayer" unique_id=1447174170]
 
 [connection signal="gui_hide" from="." to="CanvasLayer/UI" method="_on_game_gui_hide"]
 [connection signal="daytime_change" from="DayNightCycle" to="." method="_on_day_night_cycle_daytime_change"]
