@@ -15,7 +15,11 @@ var time_of_day := true:
 
 var cash : int = 0:
 	set(value):
-		cash = value
+		if value < 0:
+			cash = 0
+		else:
+			cash = value
+		
 		UI.set('cash', cash)
 
 var click_strength : int = 1
