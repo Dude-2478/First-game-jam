@@ -8,14 +8,16 @@ var SPEED: int = 200
 var valuable: int = 10
 
 var evil : bool = false
+
 var clickable : bool:
 	set(value):
 		clickable = value
 		$Area2D.input_pickable = value
 
 func _ready():
-	if evil:
-		pass
+	max_interest = randi_range(5, 15)
+	SPEED = randi_range(100, 175)
+	valuable = randi_range(10, 20)
 
 func clicked(viewport: Node, event: InputEvent, shape_idx: int) -> void:
 	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT and get_viewport_rect().has_point(event.position):
