@@ -1,15 +1,19 @@
 [gd_scene format=3 uid="uid://duy8ii1bwakj1"]
 
 [ext_resource type="Texture2D" uid="uid://bnbr8ur32gkbu" path="res://textures/bulletin board_backs1.png" id="1_cf0hf"]
+[ext_resource type="Script" uid="uid://bk7r52x6hitiq" path="res://scripts/bulletin_board.gd" id="2_yoo08"]
 
-[node name="BulletinBoard" type="Button" unique_id=1578264375]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cf0hf"]
+size = Vector2(70, 50)
+
+[node name="BulletinBoard" type="Sprite2D" unique_id=675518830]
 texture_filter = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_right = -562.0
-offset_bottom = -302.0
-grow_horizontal = 2
-grow_vertical = 2
-icon = ExtResource("1_cf0hf")
-flat = true
+texture = ExtResource("1_cf0hf")
+script = ExtResource("2_yoo08")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1365621487]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=69983384]
+shape = SubResource("RectangleShape2D_cf0hf")
+
+[connection signal="input_event" from="Area2D" to="." method="_on_area_2d_input_event"]

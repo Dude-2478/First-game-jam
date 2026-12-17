@@ -1,6 +1,6 @@
 extends Node2D
 
-signal gui_hide(bulletin_board:bool, to_do_list: bool)
+signal gui_hide(bulletin_board:bool, to_do_list: bool,advert_poster:bool)
 
 @onready var click_vfx_preload = preload('res://scenes/click_vfx.tscn')
 
@@ -32,11 +32,11 @@ func _unhandled_input(event: InputEvent) -> void:
 		if time_of_day:
 			money_update(click_strength, get_global_mouse_position())
 		
-		gui_hide.emit(true, true)
+		gui_hide.emit(true, true, true)
 
 func _on_day_night_cycle_daytime_change(day_time: Variant) -> void:
 	time_of_day = day_time
-	gui_hide.emit(true, false)
+	gui_hide.emit(true, false, true)
 
 func money_update(value, position):
 	cash += value

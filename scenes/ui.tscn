@@ -46,6 +46,48 @@ layout_mode = 2
 texture = ExtResource("3_p7vwb")
 stretch_mode = 3
 
+[node name="Pause Menu" type="Panel" parent="." unique_id=128229907]
+process_mode = 3
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -120.0
+offset_top = -150.0
+offset_right = 120.0
+offset_bottom = 150.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="Pause Menu" unique_id=1785927281]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 45.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 32
+text = "Paused"
+horizontal_alignment = 1
+
+[node name="Resume Button" type="Button" parent="Pause Menu" unique_id=119745559]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 45.0
+offset_bottom = 76.0
+grow_horizontal = 2
+text = "Resume"
+
+[node name="Leave Button" type="Button" parent="Pause Menu" unique_id=1545198863]
+layout_mode = 0
+offset_top = 76.0
+offset_right = 240.0
+offset_bottom = 107.0
+text = "Exit"
+
 [node name="TO-DO" type="PanelContainer" parent="." unique_id=1101359928]
 visible = false
 layout_mode = 1
@@ -75,6 +117,42 @@ layout_mode = 2
 
 [node name="Label" type="Label" parent="TO-DO/VBoxContainer/HBoxContainer" unique_id=487571615]
 layout_mode = 2
+
+[node name="Advert Menu" type="PanelContainer" parent="." unique_id=1070922249]
+texture_filter = 1
+layout_mode = 0
+offset_left = 200.0
+offset_top = 30.0
+offset_right = 440.0
+offset_bottom = 330.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Advert Menu" unique_id=1969057031]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Advert Menu/VBoxContainer" unique_id=2053780223]
+layout_mode = 2
+text = "GOODS"
+horizontal_alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Advert Menu/VBoxContainer" unique_id=1729574176]
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="Advert Menu/VBoxContainer/HBoxContainer" unique_id=1079632421]
+layout_mode = 2
+size_flags_horizontal = 6
+texture = ExtResource("2_x4jx1")
+expand_mode = 2
+stretch_mode = 4
+
+[node name="Label" type="Label" parent="Advert Menu/VBoxContainer/HBoxContainer" unique_id=1532863050]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "FLOPPY DISK"
+horizontal_alignment = 1
+
+[node name="Button" type="Button" parent="Advert Menu/VBoxContainer/HBoxContainer" unique_id=372339520]
+layout_mode = 2
+size_flags_horizontal = 3
 
 [node name="BulletinBoard Menu" type="PanelContainer" parent="." unique_id=73013643]
 visible = false
@@ -169,49 +247,7 @@ shortcut_in_tooltip = false
 icon = ExtResource("6_8dubc")
 flat = true
 
-[node name="Pause Menu" type="Panel" parent="." unique_id=128229907]
-process_mode = 3
-visible = false
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -120.0
-offset_top = -150.0
-offset_right = 120.0
-offset_bottom = 150.0
-grow_horizontal = 2
-grow_vertical = 2
-
-[node name="Label" type="Label" parent="Pause Menu" unique_id=1785927281]
-layout_mode = 1
-anchors_preset = 10
-anchor_right = 1.0
-offset_bottom = 45.0
-grow_horizontal = 2
-theme_override_font_sizes/font_size = 32
-text = "Paused"
-horizontal_alignment = 1
-
-[node name="Resume Button" type="Button" parent="Pause Menu" unique_id=119745559]
-layout_mode = 1
-anchors_preset = 10
-anchor_right = 1.0
-offset_top = 45.0
-offset_bottom = 76.0
-grow_horizontal = 2
-text = "Resume"
-
-[node name="Leave Button" type="Button" parent="Pause Menu" unique_id=1545198863]
-layout_mode = 0
-offset_top = 76.0
-offset_right = 240.0
-offset_bottom = 107.0
-text = "Exit"
-
-[connection signal="pressed" from="TO-DO Button" to="." method="_on_todo_button_pressed"]
-[connection signal="pressed" from="Pause Button" to="." method="_on_pause_button_pressed"]
 [connection signal="pressed" from="Pause Menu/Resume Button" to="." method="_on_resume_button_pressed"]
 [connection signal="pressed" from="Pause Menu/Leave Button" to="." method="_on_leave_button_pressed"]
+[connection signal="pressed" from="TO-DO Button" to="." method="_on_todo_button_pressed"]
+[connection signal="pressed" from="Pause Button" to="." method="_on_pause_button_pressed"]

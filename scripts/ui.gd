@@ -6,6 +6,7 @@ extends Control
 @onready var bulletin_board_menu := $"BulletinBoard Menu"
 @onready var pause_button: Button = $"Pause Button"
 @onready var pause_menu: Panel = $"Pause Menu"
+@onready var advert_menu: PanelContainer = $"Advert Menu"
 
 var cash := 0:
 	set(cash):
@@ -16,11 +17,13 @@ func _on_todo_button_pressed() -> void:
 	
 	TO_DO_button.disabled = true
 	
-func _on_game_gui_hide(bulletin_board, to_do_list) -> void:
+func _on_game_gui_hide(bulletin_board, to_do_list,advert_poster) -> void:
 	if to_do_list:
 		TO_DO_list.hide()
 	if bulletin_board:
 		bulletin_board_menu.hide()
+	if advert_poster:
+		advert_menu.hide()
 	
 	TO_DO_button.disabled = false
 
@@ -41,3 +44,6 @@ func _on_bulletin_board_pressed() -> void:
 
 func _on_leave_button_pressed() -> void:
 	get_tree().quit()
+
+func _on_advert_menu_pressed():
+	advert_menu.show()

@@ -33,13 +33,13 @@ func _ready():
 		var procent = randf_range(0, 1)
 		if procent > 0.9:
 			$MoneySign.visible = true
-			valuable = randi_range(10, 15)
+			valuable = randi_range(15, 20)
 			max_interest = randi_range(8,12)
 			clickable = true
 			$TextureProgressBar.max_value = max_interest
 			SPEED = randi_range(100, 150)
-		if procent > 0.6:
-			valuable = randi_range(20, 30)
+		elif procent > 0.6:
+			valuable = randi_range(8, 12)
 			max_interest = 0
 			clickable = false
 			SPEED = randi_range(100, 175)

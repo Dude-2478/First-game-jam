@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://cs4u57e5pvl0d"]
+
+[ext_resource type="Texture2D" uid="uid://cmja7bwc5mntu" path="res://textures/AdvertPoster.png" id="1_fs0gx"]
+[ext_resource type="Script" uid="uid://dy7tuammi8c1k" path="res://scripts/advert_poster.gd" id="2_0d046"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fs0gx"]
+size = Vector2(32, 48)
+
+[node name="AdvertPoster" type="Sprite2D" unique_id=908441054]
+texture_filter = 1
+texture = ExtResource("1_fs0gx")
+script = ExtResource("2_0d046")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=856558832]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1584234373]
+shape = SubResource("RectangleShape2D_fs0gx")
+
+[connection signal="input_event" from="Area2D" to="." method="_on_area_2d_input_event"]
