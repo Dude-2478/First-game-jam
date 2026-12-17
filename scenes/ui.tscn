@@ -207,7 +207,7 @@ text = "Resume"
 [node name="Leave Button" type="Button" parent="Pause Menu" unique_id=1545198863]
 layout_mode = 0
 offset_top = 76.0
-offset_right = 37.0
+offset_right = 240.0
 offset_bottom = 107.0
 text = "Exit"
 

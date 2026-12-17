@@ -20,7 +20,7 @@ func spawnNPC():
 func _on_day_night_cycle_daytime_change(day_time: Variant) -> void:
 	time_of_day = day_time
 	$Timer.stop()
-	await get_tree().create_timer(1).timeout
+	await get_tree().create_timer(2).timeout
 	$Timer.start(randf_range(1, 2))
 
 func _on_timer_timeout() -> void:

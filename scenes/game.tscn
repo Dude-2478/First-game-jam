@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://ymovayqmgee4" path="res://textures/Night_lights_backs1_2.png" id="3_gee14"]
 [ext_resource type="Texture2D" uid="uid://dyrakasjp3e73" path="res://textures/Houses_backs1.png" id="3_lbhrr"]
 [ext_resource type="PackedScene" uid="uid://bcrnu5e5cs7xe" path="res://scenes/day_night_cycle.tscn" id="3_lnu2h"]
+[ext_resource type="Texture2D" uid="uid://du64bsnmnmaje" path="res://textures/Sky_background _2.png" id="3_vtaks"]
 [ext_resource type="Texture2D" uid="uid://r102vir7hh" path="res://textures/higway_backs1.png" id="4_iywne"]
 [ext_resource type="PackedScene" uid="uid://duy8ii1bwakj1" path="res://scenes/bulletin_board.tscn" id="5_u5sy4"]
 [ext_resource type="Script" uid="uid://cy5lilb75uomf" path="res://scripts/npc_spawner.gd" id="6_0tnpc"]
@@ -56,12 +57,19 @@ script = ExtResource("1_uwrxv")
 
 [node name="DayNightCycle" parent="." unique_id=1144149398 instance=ExtResource("3_lnu2h")]
 process_mode = 1
-seconds_per_hour = 0.4
+seconds_per_hour = 0.8
 starting_hour = 12
 metadata/_edit_lock_ = true
 
 [node name="Background" type="Node2D" parent="." unique_id=1081270176]
 metadata/_edit_lock_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Background" unique_id=274018225]
+modulate = Color(0.8217887, 0.82178867, 0.82178867, 1)
+texture_filter = 1
+position = Vector2(320, 176)
+scale = Vector2(2, 2)
+texture = ExtResource("3_vtaks")
 
 [node name="Lights" type="Sprite2D" parent="Background" unique_id=220059477]
 modulate = Color(1, 1, 1, 0)

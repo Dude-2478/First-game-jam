@@ -38,7 +38,7 @@ func _ready():
 			clickable = true
 			$TextureProgressBar.max_value = max_interest
 			SPEED = randi_range(100, 150)
-		elif procent > 0.6:
+		if procent > 0.6:
 			valuable = randi_range(20, 30)
 			max_interest = 0
 			clickable = false
