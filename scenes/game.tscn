@@ -57,8 +57,6 @@ script = ExtResource("1_uwrxv")
 
 [node name="DayNightCycle" parent="." unique_id=1144149398 instance=ExtResource("3_lnu2h")]
 process_mode = 1
-seconds_per_hour = 0.8
-starting_hour = 12
 metadata/_edit_lock_ = true
 
 [node name="Background" type="Node2D" parent="." unique_id=1081270176]
