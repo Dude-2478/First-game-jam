@@ -14,6 +14,42 @@
 blend_mode = 1
 light_mode = 1
 
+[sub_resource type="Animation" id="Animation_vtaks"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_0tnpc"]
+resource_name = "light_anim"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_vtaks"]
+_data = {
+&"RESET": SubResource("Animation_vtaks"),
+&"light_anim": SubResource("Animation_0tnpc")
+}
+
 [node name="game" type="Node2D" unique_id=1160171888]
 process_mode = 1
 script = ExtResource("1_uwrxv")
@@ -28,7 +64,7 @@ metadata/_edit_lock_ = true
 metadata/_edit_lock_ = true
 
 [node name="Lights" type="Sprite2D" parent="Background" unique_id=220059477]
-visible = false
+modulate = Color(1, 1, 1, 0)
 z_index = 1
 texture_filter = 1
 material = SubResource("CanvasItemMaterial_0tnpc")
@@ -76,6 +112,10 @@ autostart = true
 metadata/_edit_lock_ = true
 
 [node name="VFX" type="Node" parent="CanvasLayer" unique_id=1447174170]
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1564584833]
+root_node = NodePath("../Background/Lights")
+libraries/ = SubResource("AnimationLibrary_vtaks")
 
 [connection signal="gui_hide" from="." to="CanvasLayer/UI" method="_on_game_gui_hide"]
 [connection signal="daytime_change" from="DayNightCycle" to="." method="_on_day_night_cycle_daytime_change"]

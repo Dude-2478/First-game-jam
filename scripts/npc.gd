@@ -3,10 +3,10 @@ extends AnimatedSprite2D
 signal purchase(valuable, position)
 
 var interest: int = 0
-var max_interest: int = 5
-var SPEED: int = 200
-var valuable: int = 10
-var multiplier : int = 3
+var max_interest: int
+var SPEED: int
+var valuable: int
+var rich : bool
 var evil : bool
 
 var clickable : bool:
@@ -15,12 +15,38 @@ var clickable : bool:
 		$Area2D.input_pickable = value
 
 func _ready():
-	@warning_ignore("integer_division")
-	max_interest = randi_range(5, 8) * multiplier / 3
-	SPEED = randi_range(100, 175)
-	valuable = randi_range(10, 20) * multiplier
-	$TextureProgressBar.max_value = max_interest
-	
+	if evil:
+		$AngrySign.visible = true
+		max_interest = 0
+		valuable = randi_range(-40, -20)
+		SPEED = randi_range(175, 250)
+		clickable = false
+	elif rich:
+		$MoneySign.visible = true
+		$MoneySign2.visible = true
+		clickable = true
+		valuable = randi_range(40, 60)
+		max_interest = randi_range(8,12)
+		SPEED = randi_range(100, 125)
+		$TextureProgressBar.max_value = max_interest
+	else:
+		var procent = randf_range(0, 1)
+		if procent > 0.9:
+			$MoneySign.visible = true
+			valuable = randi_range(10, 15)
+			max_interest = randi_range(8,12)
+			clickable = true
+			$TextureProgressBar.max_value = max_interest
+			SPEED = randi_range(100, 150)
+		elif procent > 0.6:
+			valuable = randi_range(20, 30)
+			max_interest = 0
+			clickable = false
+			SPEED = randi_range(100, 175)
+		else:
+			interest = -1
+			clickable = false
+			SPEED = randi_range(100, 175)
 
 @warning_ignore("unused_parameter")
 func clicked(viewport: Node, event: InputEvent, shape_idx: int) -> void:
@@ -34,7 +60,6 @@ func clicked(viewport: Node, event: InputEvent, shape_idx: int) -> void:
 		
 
 func _process(delta:float):
-	print(max_interest)
 	var velocity = Vector2.ZERO
 	
 	if interest >= max_interest and position.x <= 320:
@@ -60,7 +85,7 @@ func enter_shop(valuable, position):
 	hide()
 	set_process(false)
 	await get_tree().create_timer(1).timeout
-	purchase.emit(valuable, position)
+	purchase.emit(valuable, position - Vector2(0, 100))
 	interest = -1
 	clickable = false
 	show()

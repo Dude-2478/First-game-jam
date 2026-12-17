@@ -10,13 +10,10 @@ func spawnNPC():
 	var npc = npc_preload.instantiate()
 	npc.position = Vector2(-32, randf_range(312,328))
 	if not time_of_day:
-		if randf_range(0, 1) > 0.6:
-			npc.set('multiplier', 6)
-			npc.set('clickable', true)
-		else:
+		if randf_range(0, 1) > 0.5:
+			npc.set('rich', true)
+		elif randf_range(0, 1) > 0.7:
 			npc.set('evil', true)
-			npc.set('clickable', false)
-			npc.set('multiplier', -2)
 	npc.connect('purchase', get_parent().money_update)
 	$".".add_child(npc)
 	

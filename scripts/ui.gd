@@ -16,9 +16,11 @@ func _on_todo_button_pressed() -> void:
 	
 	TO_DO_button.disabled = true
 	
-func _on_game_gui_hide() -> void:
-	TO_DO_list.hide()
-	bulletin_board_menu.hide()
+func _on_game_gui_hide(bulletin_board, to_do_list) -> void:
+	if to_do_list:
+		TO_DO_list.hide()
+	if bulletin_board:
+		bulletin_board_menu.hide()
 	
 	TO_DO_button.disabled = false
 
@@ -36,3 +38,6 @@ func _on_bulletin_board_pressed() -> void:
 	bulletin_board_menu.show()
 	
 	TO_DO_button.disabled = true
+
+func _on_leave_button_pressed() -> void:
+	get_tree().quit()

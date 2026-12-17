@@ -5,8 +5,15 @@
 [ext_resource type="FontFile" uid="uid://c6b5qntq1m3v7" path="res://fonts/BoldPixels.ttf" id="2_ktti3"]
 [ext_resource type="Texture2D" uid="uid://d257ffddlidy4" path="res://icon.svg" id="2_x4jx1"]
 [ext_resource type="Texture2D" uid="uid://baja7mknyljia" path="res://textures/sky_day_backs1.png" id="3_8dubc"]
-[ext_resource type="Texture2D" uid="uid://dxj1gjgkepurd" path="res://textures/banknote.png" id="3_cgfq5"]
+[ext_resource type="Texture2D" uid="uid://d3folkpiq37va" path="res://textures/money_sign.png" id="3_p7vwb"]
 [ext_resource type="Texture2D" uid="uid://stjxyx65a5kd" path="res://textures/Pause Icon.png" id="6_8dubc"]
+
+[sub_resource type="InputEventKey" id="InputEventKey_p7vwb"]
+device = -1
+keycode = 4194305
+
+[sub_resource type="Shortcut" id="Shortcut_0tnpc"]
+events = [SubResource("InputEventKey_p7vwb")]
 
 [node name="UI" type="Control" unique_id=1253470048]
 layout_mode = 3
@@ -36,7 +43,7 @@ horizontal_alignment = 1
 [node name="TextureRect" type="TextureRect" parent="Cash counter" unique_id=1333575612]
 texture_filter = 1
 layout_mode = 2
-texture = ExtResource("3_cgfq5")
+texture = ExtResource("3_p7vwb")
 stretch_mode = 3
 
 [node name="TO-DO" type="PanelContainer" parent="." unique_id=1101359928]
@@ -156,6 +163,9 @@ texture_filter = 1
 layout_mode = 1
 offset_right = 16.0
 offset_bottom = 16.0
+shortcut = SubResource("Shortcut_0tnpc")
+shortcut_feedback = false
+shortcut_in_tooltip = false
 icon = ExtResource("6_8dubc")
 flat = true
 
@@ -175,6 +185,16 @@ offset_bottom = 150.0
 grow_horizontal = 2
 grow_vertical = 2
 
+[node name="Label" type="Label" parent="Pause Menu" unique_id=1785927281]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 45.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 32
+text = "Paused"
+horizontal_alignment = 1
+
 [node name="Resume Button" type="Button" parent="Pause Menu" unique_id=119745559]
 layout_mode = 1
 anchors_preset = 10
@@ -184,16 +204,14 @@ offset_bottom = 76.0
 grow_horizontal = 2
 text = "Resume"
 
-[node name="Label" type="Label" parent="Pause Menu" unique_id=1785927281]
-layout_mode = 1
-anchors_preset = 10
-anchor_right = 1.0
-offset_bottom = 23.0
-grow_horizontal = 2
-theme_override_font_sizes/font_size = 32
-text = "Paused"
-horizontal_alignment = 1
+[node name="Leave Button" type="Button" parent="Pause Menu" unique_id=1545198863]
+layout_mode = 0
+offset_top = 76.0
+offset_right = 37.0
+offset_bottom = 107.0
+text = "Exit"
 
 [connection signal="pressed" from="TO-DO Button" to="." method="_on_todo_button_pressed"]
 [connection signal="pressed" from="Pause Button" to="." method="_on_pause_button_pressed"]
 [connection signal="pressed" from="Pause Menu/Resume Button" to="." method="_on_resume_button_pressed"]
+[connection signal="pressed" from="Pause Menu/Leave Button" to="." method="_on_leave_button_pressed"]

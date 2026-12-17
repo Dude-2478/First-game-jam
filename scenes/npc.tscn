@@ -5,6 +5,8 @@
 [ext_resource type="Texture2D" uid="uid://bpwq8ful7rw0h" path="res://textures/InterestBarUnder.png" id="3_4wlns"]
 [ext_resource type="Texture2D" uid="uid://cjqnhpql3nou6" path="res://textures/InterestBarProgress.png" id="4_tl2vt"]
 [ext_resource type="Texture2D" uid="uid://dy4aj04v0q7v3" path="res://textures/Interest_Mark.png" id="5_hwkja"]
+[ext_resource type="Texture2D" uid="uid://dt0b6r27eyefv" path="res://textures/Angry_sign.png" id="6_tl2vt"]
+[ext_resource type="Texture2D" uid="uid://d3folkpiq37va" path="res://textures/money_sign.png" id="7_hwkja"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_rv78h"]
 atlas = ExtResource("1_abqhh")
@@ -94,6 +96,36 @@ offset_bottom = 11.0
 texture = ExtResource("5_hwkja")
 
 [node name="Timer" type="Timer" parent="TextureProgressBar" unique_id=815983663]
+
+[node name="AngrySign" type="TextureRect" parent="." unique_id=1970855761]
+visible = false
+texture_filter = 1
+offset_left = -66.0
+offset_top = -60.0
+offset_right = -50.0
+offset_bottom = -44.0
+rotation = -0.418412
+texture = ExtResource("6_tl2vt")
+
+[node name="MoneySign" type="TextureRect" parent="." unique_id=1884451479]
+visible = false
+texture_filter = 1
+offset_left = -62.0
+offset_top = -62.0
+offset_right = -46.0
+offset_bottom = -46.0
+scale = Vector2(1.2, 1.2)
+texture = ExtResource("7_hwkja")
+
+[node name="MoneySign2" type="TextureRect" parent="." unique_id=457451218]
+visible = false
+texture_filter = 1
+offset_left = -50.000004
+offset_top = -68.0
+offset_right = -34.000004
+offset_bottom = -52.0
+scale = Vector2(1.2, 1.2)
+texture = ExtResource("7_hwkja")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1811234543]
 libraries/ = SubResource("AnimationLibrary_tl2vt")
