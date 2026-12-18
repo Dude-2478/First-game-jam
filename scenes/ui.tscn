@@ -7,8 +7,6 @@
 [ext_resource type="Texture2D" uid="uid://baja7mknyljia" path="res://textures/sky_day_backs1.png" id="3_8dubc"]
 [ext_resource type="Texture2D" uid="uid://d3folkpiq37va" path="res://textures/money_sign.png" id="3_p7vwb"]
 [ext_resource type="Texture2D" uid="uid://stjxyx65a5kd" path="res://textures/Pause Icon.png" id="6_8dubc"]
-[ext_resource type="PackedScene" uid="uid://duy8ii1bwakj1" path="res://scenes/bulletin_board.tscn" id="8_cgfq5"]
-[ext_resource type="PackedScene" uid="uid://cs4u57e5pvl0d" path="res://scenes/advert_poster.tscn" id="9_7dvkv"]
 
 [sub_resource type="InputEventKey" id="InputEventKey_p7vwb"]
 device = -1
@@ -208,16 +206,6 @@ shortcut_feedback = false
 shortcut_in_tooltip = false
 icon = ExtResource("6_8dubc")
 flat = true
-
-[node name="BulletinBoardButton" parent="." unique_id=1094347718 instance=ExtResource("8_cgfq5")]
-layout_mode = 0
-offset_right = 78.0
-offset_bottom = 58.0
-
-[node name="AdvertPosterButton" parent="." unique_id=414350591 instance=ExtResource("9_7dvkv")]
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 56.0
 
 [node name="Pause Menu" type="Panel" parent="." unique_id=128229907]
 process_mode = 3

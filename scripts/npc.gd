@@ -31,7 +31,7 @@ func _ready():
 		$TextureProgressBar.max_value = max_interest
 	else:
 		var procent = randf_range(0, 1)
-		if procent > 0.9:
+		if procent > 0.1:
 			$MoneySign.visible = true
 			valuable = randi_range(15, 20)
 			max_interest = randi_range(8,12)
