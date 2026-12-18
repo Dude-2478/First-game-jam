@@ -6,7 +6,9 @@
 [ext_resource type="Texture2D" uid="uid://d257ffddlidy4" path="res://icon.svg" id="2_x4jx1"]
 [ext_resource type="Texture2D" uid="uid://baja7mknyljia" path="res://textures/sky_day_backs1.png" id="3_8dubc"]
 [ext_resource type="Texture2D" uid="uid://d3folkpiq37va" path="res://textures/money_sign.png" id="3_p7vwb"]
+[ext_resource type="Texture2D" uid="uid://do7v75dkcy804" path="res://textures/Advert_poster_mmenu.png" id="5_ktti3"]
 [ext_resource type="Texture2D" uid="uid://stjxyx65a5kd" path="res://textures/Pause Icon.png" id="6_8dubc"]
+[ext_resource type="Texture2D" uid="uid://ceed15rqfw3a6" path="res://textures/BuyButton.png" id="6_cgfq5"]
 
 [sub_resource type="InputEventKey" id="InputEventKey_p7vwb"]
 device = -1
@@ -76,8 +78,9 @@ layout_mode = 2
 [node name="Label" type="Label" parent="TO-DO/VBoxContainer/HBoxContainer" unique_id=487571615]
 layout_mode = 2
 
-[node name="Advert Menu" type="PanelContainer" parent="." unique_id=1070922249]
+[node name="Advert Menu" type="PanelContainer" parent="." unique_id=1122397247]
 visible = false
+self_modulate = Color(1, 1, 1, 0)
 texture_filter = 1
 layout_mode = 0
 offset_left = 200.0
@@ -85,11 +88,21 @@ offset_top = 30.0
 offset_right = 440.0
 offset_bottom = 330.0
 
-[node name="VBoxContainer" type="VBoxContainer" parent="Advert Menu" unique_id=1969057031]
+[node name="TextureRect" type="TextureRect" parent="Advert Menu" unique_id=1491773129]
 layout_mode = 2
+texture = ExtResource("5_ktti3")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Advert Menu" unique_id=1969057031]
+custom_minimum_size = Vector2(230, 280)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
 
 [node name="Label" type="Label" parent="Advert Menu/VBoxContainer" unique_id=2053780223]
 layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.47639728, 0.30299634, 1)
+theme_override_fonts/font = ExtResource("2_ktti3")
+theme_override_font_sizes/font_size = 64
 text = "GOODS"
 horizontal_alignment = 1
 
@@ -106,12 +119,29 @@ stretch_mode = 4
 [node name="Label" type="Label" parent="Advert Menu/VBoxContainer/HBoxContainer" unique_id=1532863050]
 layout_mode = 2
 size_flags_horizontal = 3
+theme_override_colors/font_color = Color(1, 0.4745098, 0.3019608, 1)
+theme_override_fonts/font = ExtResource("2_ktti3")
+theme_override_font_sizes/font_size = 24
 text = "FLOPPY DISK"
 horizontal_alignment = 1
 
 [node name="Button" type="Button" parent="Advert Menu/VBoxContainer/HBoxContainer" unique_id=372339520]
 layout_mode = 2
 size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.9340804, 0.9340805, 0.9340802, 1)
+theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(0.90359825, 0.90359825, 0.9035982, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/icon_normal_color = Color(1, 0.8352941, 0.78431374, 1)
+theme_override_colors/icon_focus_color = Color(1, 0.8352941, 0.78431374, 1)
+theme_override_colors/icon_pressed_color = Color(1, 0.8352941, 0.78431374, 1)
+theme_override_colors/icon_hover_color = Color(1, 0.8352941, 0.78431374, 1)
+theme_override_colors/icon_hover_pressed_color = Color(1, 0.8352941, 0.78431374, 1)
+theme_override_fonts/font = ExtResource("2_ktti3")
+text = "BUY"
+icon = ExtResource("6_cgfq5")
+flat = true
+icon_alignment = 1
 
 [node name="BulletinBoard Menu" type="PanelContainer" parent="." unique_id=73013643]
 visible = false

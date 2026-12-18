@@ -58,6 +58,7 @@ script = ExtResource("1_uwrxv")
 
 [node name="DayNightCycle" parent="." unique_id=1144149398 instance=ExtResource("3_lnu2h")]
 process_mode = 1
+night_color = Color(0.42018852, 0.42616993, 0.6676546, 1)
 metadata/_edit_lock_ = true
 
 [node name="Background" type="Node2D" parent="." unique_id=1081270176]
@@ -94,7 +95,7 @@ texture = ExtResource("4_iywne")
 [node name="Interactable" type="Node2D" parent="." unique_id=370441491]
 
 [node name="AdvertPoster" parent="Interactable" unique_id=865122220 instance=ExtResource("8_vtaks")]
-modulate = Color(0.83033526, 0.83033514, 0.83033514, 1)
+modulate = Color(0.8732984, 0.8732984, 0.8732984, 1)
 position = Vector2(252, 302)
 
 [node name="BulletinBoard" parent="Interactable" unique_id=1381512450 instance=ExtResource("5_u5sy4")]
