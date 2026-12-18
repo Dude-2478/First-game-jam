@@ -1,5 +1,7 @@
 extends Control
 
+signal disable(state:bool)
+
 @onready var money_label := $"Cash counter/Money!!!"
 @onready var TO_DO_list := $"TO-DO"
 @onready var TO_DO_button := $"TO-DO Button"
@@ -16,6 +18,7 @@ func _on_todo_button_pressed() -> void:
 	TO_DO_list.show()
 	
 	TO_DO_button.disabled = true
+	disable.emit(false)
 	
 func _on_game_gui_hide(bulletin_board, to_do_list,advert_poster) -> void:
 	if to_do_list:
@@ -26,6 +29,7 @@ func _on_game_gui_hide(bulletin_board, to_do_list,advert_poster) -> void:
 		advert_menu.hide()
 	
 	TO_DO_button.disabled = false
+	disable.emit(true)
 
 func _on_pause_button_pressed() -> void:
 	get_tree().paused = true
@@ -49,3 +53,4 @@ func _on_advert_menu_pressed():
 	advert_menu.show()
 	
 	TO_DO_button.disabled = true
+	disable.emit(false)

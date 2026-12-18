@@ -10,6 +10,7 @@
 [ext_resource type="PackedScene" uid="uid://duy8ii1bwakj1" path="res://scenes/bulletin_board.tscn" id="5_u5sy4"]
 [ext_resource type="Script" uid="uid://cy5lilb75uomf" path="res://scripts/npc_spawner.gd" id="6_0tnpc"]
 [ext_resource type="PackedScene" uid="uid://cs4u57e5pvl0d" path="res://scenes/advert_poster.tscn" id="8_vtaks"]
+[ext_resource type="PackedScene" uid="uid://cx3w3orarlgm3" path="res://scenes/door.tscn" id="9_kvpfn"]
 
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_0tnpc"]
 blend_mode = 1
@@ -90,21 +91,17 @@ position = Vector2(320, 180)
 scale = Vector2(2, 2)
 texture = ExtResource("4_iywne")
 
-[node name="Interactable" type="Node" parent="." unique_id=1392140078]
+[node name="Interactable" type="Node2D" parent="." unique_id=370441491]
 
-[node name="BulletinBoard" parent="Interactable" unique_id=1578264375 instance=ExtResource("5_u5sy4")]
-offset_left = 348.0
-offset_top = 275.0
-offset_right = 426.0
-offset_bottom = 333.0
-metadata/_edit_use_anchors_ = true
+[node name="AdvertPoster" parent="Interactable" unique_id=865122220 instance=ExtResource("8_vtaks")]
+modulate = Color(0.83033526, 0.83033514, 0.83033514, 1)
+position = Vector2(252, 302)
 
-[node name="AdvertPoster" parent="Interactable" unique_id=908441054 instance=ExtResource("8_vtaks")]
-offset_left = 230.0
-offset_top = 275.99997
-offset_right = 270.0
-offset_bottom = 331.99997
-scale = Vector2(1.15625, 1.0416666)
+[node name="BulletinBoard" parent="Interactable" unique_id=1381512450 instance=ExtResource("5_u5sy4")]
+position = Vector2(387, 303)
+
+[node name="Door" parent="Interactable" unique_id=885894972 instance=ExtResource("9_kvpfn")]
+position = Vector2(292, 272)
 
 [node name="NPCSpawner" type="Node2D" parent="." unique_id=54622745]
 process_mode = 1
@@ -129,9 +126,9 @@ libraries/ = SubResource("AnimationLibrary_vtaks")
 
 [connection signal="gui_hide" from="." to="CanvasLayer/UI" method="_on_game_gui_hide"]
 [connection signal="daytime_change" from="DayNightCycle" to="." method="_on_day_night_cycle_daytime_change"]
-[connection signal="daytime_change" from="DayNightCycle" to="Interactable/BulletinBoard" method="_on_day_night_cycle_daytime_change"]
-[connection signal="daytime_change" from="DayNightCycle" to="Interactable/AdvertPoster" method="_on_day_night_cycle_daytime_change"]
 [connection signal="daytime_change" from="DayNightCycle" to="NPCSpawner" method="_on_day_night_cycle_daytime_change"]
-[connection signal="pressed" from="Interactable/BulletinBoard" to="CanvasLayer/UI" method="_on_bulletin_board_pressed"]
-[connection signal="pressed" from="Interactable/AdvertPoster" to="CanvasLayer/UI" method="_on_advert_menu_pressed"]
+[connection signal="open_ui" from="Interactable/AdvertPoster" to="CanvasLayer/UI" method="_on_advert_menu_pressed"]
+[connection signal="open_ui" from="Interactable/BulletinBoard" to="CanvasLayer/UI" method="_on_bulletin_board_pressed"]
 [connection signal="timeout" from="NPCSpawner/Timer" to="NPCSpawner" method="_on_timer_timeout"]
+[connection signal="disable" from="CanvasLayer/UI" to="Interactable/AdvertPoster" method="_on_ui_disable"]
+[connection signal="disable" from="CanvasLayer/UI" to="Interactable/BulletinBoard" method="_on_ui_disable"]

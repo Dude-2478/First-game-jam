@@ -8,7 +8,7 @@ var SPEED: int
 var valuable: int
 var rich : bool
 var evil : bool
-
+var charisma : int = 1
 var clickable : bool:
 	set(value):
 		clickable = value
@@ -31,7 +31,7 @@ func _ready():
 		$TextureProgressBar.max_value = max_interest
 	else:
 		var procent = randf_range(0, 1)
-		if procent > 0.9:
+		if procent > 0.1:
 			$MoneySign.visible = true
 			valuable = randi_range(15, 20)
 			max_interest = randi_range(8,12)
@@ -50,8 +50,8 @@ func _ready():
 
 @warning_ignore("unused_parameter")
 func clicked(viewport: Node, event: InputEvent, shape_idx: int) -> void:
-	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_RIGHT and get_viewport_rect().has_point(event.position):
-		interest += 1
+	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT and get_viewport_rect().has_point(event.position):
+		interest += charisma
 		if not $AnimationPlayer.is_playing() and $TextureProgressBar.modulate != Color(1,1,1,1):
 			$AnimationPlayer.play("progressbarsmooth")
 		$TextureProgressBar.value = interest
@@ -82,15 +82,18 @@ func _process(delta:float):
 
 @warning_ignore("shadowed_variable", "shadowed_variable_base_class")
 func enter_shop(valuable, position):
-	hide()
-	set_process(false)
-	await get_tree().create_timer(1).timeout
-	purchase.emit(valuable, position - Vector2(0, 100))
-	interest = -1
-	clickable = false
-	show()
-	set_process(true)
-	
+	if get_parent().get_parent().get_node('Interactable').get_node('Door').get('state'):
+		hide()
+		set_process(false)
+		await get_tree().create_timer(1).timeout
+		purchase.emit(valuable, position - Vector2(0, 100))
+		interest = -1
+		clickable = false
+		show()
+		set_process(true)
+	else:
+		interest = -1
+		clickable = false
 	
 
 
