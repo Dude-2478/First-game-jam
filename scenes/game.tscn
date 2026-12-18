@@ -93,11 +93,18 @@ texture = ExtResource("4_iywne")
 [node name="Interactable" type="Node" parent="." unique_id=1392140078]
 
 [node name="BulletinBoard" parent="Interactable" unique_id=1578264375 instance=ExtResource("5_u5sy4")]
-position = Vector2(387, 298)
+offset_left = 348.0
+offset_top = 275.0
+offset_right = 426.0
+offset_bottom = 333.0
 metadata/_edit_use_anchors_ = true
 
 [node name="AdvertPoster" parent="Interactable" unique_id=908441054 instance=ExtResource("8_vtaks")]
-position = Vector2(245, 306)
+offset_left = 230.0
+offset_top = 275.99997
+offset_right = 270.0
+offset_bottom = 331.99997
+scale = Vector2(1.15625, 1.0416666)
 
 [node name="NPCSpawner" type="Node2D" parent="." unique_id=54622745]
 process_mode = 1
@@ -125,6 +132,6 @@ libraries/ = SubResource("AnimationLibrary_vtaks")
 [connection signal="daytime_change" from="DayNightCycle" to="Interactable/BulletinBoard" method="_on_day_night_cycle_daytime_change"]
 [connection signal="daytime_change" from="DayNightCycle" to="Interactable/AdvertPoster" method="_on_day_night_cycle_daytime_change"]
 [connection signal="daytime_change" from="DayNightCycle" to="NPCSpawner" method="_on_day_night_cycle_daytime_change"]
-[connection signal="open_gui" from="Interactable/BulletinBoard" to="CanvasLayer/UI" method="_on_bulletin_board_pressed"]
-[connection signal="open_gui" from="Interactable/AdvertPoster" to="CanvasLayer/UI" method="_on_advert_menu_pressed"]
+[connection signal="pressed" from="Interactable/BulletinBoard" to="CanvasLayer/UI" method="_on_bulletin_board_pressed"]
+[connection signal="pressed" from="Interactable/AdvertPoster" to="CanvasLayer/UI" method="_on_advert_menu_pressed"]
 [connection signal="timeout" from="NPCSpawner/Timer" to="NPCSpawner" method="_on_timer_timeout"]

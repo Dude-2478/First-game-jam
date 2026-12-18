@@ -47,3 +47,5 @@ func _on_leave_button_pressed() -> void:
 
 func _on_advert_menu_pressed():
 	advert_menu.show()
+	
+	TO_DO_button.disabled = true

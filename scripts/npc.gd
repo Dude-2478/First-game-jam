@@ -50,7 +50,7 @@ func _ready():
 
 @warning_ignore("unused_parameter")
 func clicked(viewport: Node, event: InputEvent, shape_idx: int) -> void:
-	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT and get_viewport_rect().has_point(event.position):
+	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_RIGHT and get_viewport_rect().has_point(event.position):
 		interest += 1
 		if not $AnimationPlayer.is_playing() and $TextureProgressBar.modulate != Color(1,1,1,1):
 			$AnimationPlayer.play("progressbarsmooth")

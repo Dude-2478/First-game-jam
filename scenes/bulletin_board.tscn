@@ -3,17 +3,8 @@
 [ext_resource type="Texture2D" uid="uid://bnbr8ur32gkbu" path="res://textures/bulletin board_backs1.png" id="1_cf0hf"]
 [ext_resource type="Script" uid="uid://bk7r52x6hitiq" path="res://scripts/bulletin_board.gd" id="2_yoo08"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_cf0hf"]
-size = Vector2(70, 50)
-
-[node name="BulletinBoard" type="Sprite2D" unique_id=675518830]
+[node name="BulletinBoard" type="Button" unique_id=1094347718]
 texture_filter = 1
-texture = ExtResource("1_cf0hf")
+icon = ExtResource("1_cf0hf")
+flat = true
 script = ExtResource("2_yoo08")
-
-[node name="Area2D" type="Area2D" parent="." unique_id=1365621487]
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=69983384]
-shape = SubResource("RectangleShape2D_cf0hf")
-
-[connection signal="input_event" from="Area2D" to="." method="_on_area_2d_input_event"]
