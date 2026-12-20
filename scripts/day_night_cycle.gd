@@ -40,9 +40,11 @@ func _process(delta: float):
 	if time_in_hours >= 6 and time_in_hours <= 18: 
 		if time_of_day != true:
 			time_of_day = true
+			$DayNightCycleUI/TextureRect.texture = load("res://textures/sun (2).png")
 			daytime_change.emit(time_of_day)
 	else:
 		if time_of_day != false:
+			$DayNightCycleUI/TextureRect.texture = load("res://textures/moon.png")
 			time_of_day = false
 			daytime_change.emit(time_of_day)
 	

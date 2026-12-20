@@ -12,7 +12,7 @@ dest_files=["res://.godot/imported/Groovy booty.ogg-4c1d7eb0802554ace42c4a1c8f6e
 
 [params]
 
-loop=false
+loop=true
 loop_offset=0
 bpm=0
 beat_count=0

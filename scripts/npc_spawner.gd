@@ -8,7 +8,7 @@ var multiplier : float = 1.0
 
 func spawnNPC():
 	var npc = npc_preload.instantiate()
-	npc.position = Vector2(-32, randf_range(312,328))
+	npc.position = Vector2(-32, randf_range(333,341))
 	if not time_of_day:
 		if randf_range(0, 1) > 0.5:
 			npc.set('rich', true)

@@ -36,12 +36,6 @@ grow_vertical = 2
 rotation = 0.0007225089
 mouse_filter = 2
 script = ExtResource("1_nt7q6")
-need_money = null
-item_1_name = null
-max_item_1_level = null
-max_click_level = null
-max_invite_level = null
-max_auto_click_level = null
 
 [node name="Cash counter" type="HBoxContainer" parent="." unique_id=1886410346]
 layout_mode = 0
@@ -299,6 +293,189 @@ flat = true
 icon_alignment = 1
 
 [node name="Label2" type="Label" parent="Advert Menu/VBoxContainer/HBoxContainer/VBoxContainer" unique_id=1285990548]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.4745098, 0.3019608, 1)
+theme_override_fonts/font = ExtResource("2_ktti3")
+theme_override_font_sizes/font_size = 12
+text = "Cost:50"
+horizontal_alignment = 1
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="Advert Menu/VBoxContainer" unique_id=2093678821]
+custom_minimum_size = Vector2(230, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="TextureRect" type="TextureRect" parent="Advert Menu/VBoxContainer/HBoxContainer2" unique_id=1467701744]
+layout_mode = 2
+size_flags_horizontal = 6
+expand_mode = 2
+stretch_mode = 4
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="Advert Menu/VBoxContainer/HBoxContainer2" unique_id=1132199656]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Advert Menu/VBoxContainer/HBoxContainer2/VBoxContainer2" unique_id=719225657]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(1, 0.4745098, 0.3019608, 1)
+theme_override_fonts/font = ExtResource("2_ktti3")
+theme_override_font_sizes/font_size = 20
+text = "Item 1"
+horizontal_alignment = 1
+
+[node name="Label2" type="Label" parent="Advert Menu/VBoxContainer/HBoxContainer2/VBoxContainer2" unique_id=1406961537]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.4745098, 0.3019608, 1)
+theme_override_fonts/font = ExtResource("2_ktti3")
+theme_override_font_sizes/font_size = 8
+text = "+ 0.2 cash multiplieer from clients"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Advert Menu/VBoxContainer/HBoxContainer2" unique_id=1210808158]
+layout_mode = 2
+
+[node name="Button" type="Button" parent="Advert Menu/VBoxContainer/HBoxContainer2/VBoxContainer" unique_id=1257997044]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.9340804, 0.9340805, 0.9340802, 1)
+theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(0.90359825, 0.90359825, 0.9035982, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/font_disabled_color = Color(0.8745098, 0.8745098, 0.8745098, 1)
+theme_override_colors/icon_normal_color = Color(1, 0.8352941, 0.78431374, 1)
+theme_override_colors/icon_focus_color = Color(1, 0.8352941, 0.78431374, 1)
+theme_override_colors/icon_pressed_color = Color(1, 0.70666957, 0.6159891, 1)
+theme_override_colors/icon_hover_color = Color(1, 0.8352941, 0.78431374, 1)
+theme_override_colors/icon_hover_pressed_color = Color(1, 0.8352941, 0.78431374, 1)
+theme_override_colors/icon_disabled_color = Color(0.34407586, 0.3440757, 0.34407574, 1)
+theme_override_fonts/font = ExtResource("2_ktti3")
+text = "BUY"
+icon = ExtResource("6_cgfq5")
+flat = true
+icon_alignment = 1
+
+[node name="Label2" type="Label" parent="Advert Menu/VBoxContainer/HBoxContainer2/VBoxContainer" unique_id=1531206096]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.4745098, 0.3019608, 1)
+theme_override_fonts/font = ExtResource("2_ktti3")
+theme_override_font_sizes/font_size = 12
+text = "Cost:50"
+horizontal_alignment = 1
+
+[node name="HBoxContainer3" type="HBoxContainer" parent="Advert Menu/VBoxContainer" unique_id=425443150]
+custom_minimum_size = Vector2(230, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="TextureRect" type="TextureRect" parent="Advert Menu/VBoxContainer/HBoxContainer3" unique_id=669342226]
+layout_mode = 2
+size_flags_horizontal = 6
+expand_mode = 2
+stretch_mode = 4
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="Advert Menu/VBoxContainer/HBoxContainer3" unique_id=470101960]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Advert Menu/VBoxContainer/HBoxContainer3/VBoxContainer2" unique_id=1514061303]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(1, 0.4745098, 0.3019608, 1)
+theme_override_fonts/font = ExtResource("2_ktti3")
+theme_override_font_sizes/font_size = 20
+text = "Item 1"
+horizontal_alignment = 1
+
+[node name="Label2" type="Label" parent="Advert Menu/VBoxContainer/HBoxContainer3/VBoxContainer2" unique_id=2008049802]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.4745098, 0.3019608, 1)
+theme_override_fonts/font = ExtResource("2_ktti3")
+theme_override_font_sizes/font_size = 8
+text = "+ 0.2 cash multiplieer from clients"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Advert Menu/VBoxContainer/HBoxContainer3" unique_id=1524304920]
+layout_mode = 2
+
+[node name="Button" type="Button" parent="Advert Menu/VBoxContainer/HBoxContainer3/VBoxContainer" unique_id=100768531]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.9340804, 0.9340805, 0.9340802, 1)
+theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(0.90359825, 0.90359825, 0.9035982, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/font_disabled_color = Color(0.8745098, 0.8745098, 0.8745098, 1)
+theme_override_colors/icon_normal_color = Color(1, 0.8352941, 0.78431374, 1)
+theme_override_colors/icon_focus_color = Color(1, 0.8352941, 0.78431374, 1)
+theme_override_colors/icon_pressed_color = Color(1, 0.70666957, 0.6159891, 1)
+theme_override_colors/icon_hover_color = Color(1, 0.8352941, 0.78431374, 1)
+theme_override_colors/icon_hover_pressed_color = Color(1, 0.8352941, 0.78431374, 1)
+theme_override_colors/icon_disabled_color = Color(0.34407586, 0.3440757, 0.34407574, 1)
+theme_override_fonts/font = ExtResource("2_ktti3")
+text = "BUY"
+icon = ExtResource("6_cgfq5")
+flat = true
+icon_alignment = 1
+
+[node name="Label2" type="Label" parent="Advert Menu/VBoxContainer/HBoxContainer3/VBoxContainer" unique_id=476852938]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.4745098, 0.3019608, 1)
+theme_override_fonts/font = ExtResource("2_ktti3")
+theme_override_font_sizes/font_size = 12
+text = "Cost:50"
+horizontal_alignment = 1
+
+[node name="HBoxContainer4" type="HBoxContainer" parent="Advert Menu/VBoxContainer" unique_id=1999224516]
+custom_minimum_size = Vector2(230, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="TextureRect" type="TextureRect" parent="Advert Menu/VBoxContainer/HBoxContainer4" unique_id=1682420254]
+layout_mode = 2
+size_flags_horizontal = 6
+expand_mode = 2
+stretch_mode = 4
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="Advert Menu/VBoxContainer/HBoxContainer4" unique_id=2125831860]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Advert Menu/VBoxContainer/HBoxContainer4/VBoxContainer2" unique_id=1443877923]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(1, 0.4745098, 0.3019608, 1)
+theme_override_fonts/font = ExtResource("2_ktti3")
+theme_override_font_sizes/font_size = 20
+text = "Item 1"
+horizontal_alignment = 1
+
+[node name="Label2" type="Label" parent="Advert Menu/VBoxContainer/HBoxContainer4/VBoxContainer2" unique_id=1870001721]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.4745098, 0.3019608, 1)
+theme_override_fonts/font = ExtResource("2_ktti3")
+theme_override_font_sizes/font_size = 8
+text = "+ 0.2 cash multiplieer from clients"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Advert Menu/VBoxContainer/HBoxContainer4" unique_id=1919156290]
+layout_mode = 2
+
+[node name="Button" type="Button" parent="Advert Menu/VBoxContainer/HBoxContainer4/VBoxContainer" unique_id=475712929]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.9340804, 0.9340805, 0.9340802, 1)
+theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(0.90359825, 0.90359825, 0.9035982, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/font_disabled_color = Color(0.8745098, 0.8745098, 0.8745098, 1)
+theme_override_colors/icon_normal_color = Color(1, 0.8352941, 0.78431374, 1)
+theme_override_colors/icon_focus_color = Color(1, 0.8352941, 0.78431374, 1)
+theme_override_colors/icon_pressed_color = Color(1, 0.70666957, 0.6159891, 1)
+theme_override_colors/icon_hover_color = Color(1, 0.8352941, 0.78431374, 1)
+theme_override_colors/icon_hover_pressed_color = Color(1, 0.8352941, 0.78431374, 1)
+theme_override_colors/icon_disabled_color = Color(0.34407586, 0.3440757, 0.34407574, 1)
+theme_override_fonts/font = ExtResource("2_ktti3")
+text = "BUY"
+icon = ExtResource("6_cgfq5")
+flat = true
+icon_alignment = 1
+
+[node name="Label2" type="Label" parent="Advert Menu/VBoxContainer/HBoxContainer4/VBoxContainer" unique_id=1944725668]
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 0.4745098, 0.3019608, 1)
 theme_override_fonts/font = ExtResource("2_ktti3")
@@ -679,6 +856,7 @@ flat = true
 icon_alignment = 1
 
 [node name="Revolution Button" type="Button" parent="." unique_id=658529532]
+visible = false
 layout_mode = 1
 anchors_preset = 3
 anchor_left = 1.0

@@ -1,4 +1,4 @@
-extends AnimatedSprite2D
+extends Node2D
 
 signal purchase(valuable, position)
 
@@ -17,6 +17,34 @@ var clickable : bool:
 		$Area2D.input_pickable = value
 
 func _ready():
+	var head_var = randi_range(1,3)
+	match head_var:
+		1:
+			$Head.texture = preload("res://textures/npc/Had1_NPCs1.png")
+		2:
+			$Head.texture = preload("res://textures/npc/Had3_NPCs1.png")
+		3:
+			$Head.texture = preload("res://textures/npc/Had4_NPCs1.png")
+	var body_var = randi_range(1, 4)
+	match body_var:
+		1:
+			$Body.texture = preload("res://textures/npc/Body1_NPCs1.png")
+		2:
+			$Body.texture = preload("res://textures/npc/Body2_NPCs1.png")
+		3:
+			$Body.texture = preload("res://textures/npc/Body3_NPCs1.png")
+		4:
+			$Body.texture = preload("res://textures/npc/Body4_NPCs1.png")
+	var legs_var = randi_range(1,4)
+	match legs_var:
+		1:
+			$Legs.texture = preload("res://textures/npc/Legs1_NPCs1.png")
+		2:
+			$Legs.texture = preload("res://textures/npc/Legs2_NPCs1.png")
+		3:
+			$Legs.texture = preload("res://textures/npc/Legs3_NPCs1.png")
+		4:
+			$Legs.texture = preload("res://textures/npc/Legs4_NPCs1.png")
 	if evil:
 		$AngrySign.visible = true
 		max_interest = 0.0
@@ -54,8 +82,8 @@ func _ready():
 func clicked(viewport: Node, event: InputEvent, shape_idx: int) -> void:
 	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT and get_viewport_rect().has_point(event.position):
 		interest += charisma
-		if not $AnimationPlayer.is_playing() and $TextureProgressBar.modulate != Color(1,1,1,1):
-			$AnimationPlayer.play("progressbarsmooth")
+		if not $TextureProgressBar/AnimationPlayer.is_playing() and $TextureProgressBar.modulate != Color(1,1,1,1):
+			$TextureProgressBar/AnimationPlayer.play("progressbarsmooth")
 		$TextureProgressBar.value = interest
 		$TextureProgressBar/Timer.stop()
 		$TextureProgressBar/Timer.start()
@@ -65,15 +93,15 @@ func _process(delta:float):
 	var velocity = Vector2.ZERO
 	
 	if interest >= max_interest and position.x <= 320:
-		velocity = (Vector2(320, 320) - position).normalized()
+		velocity = (Vector2(320, 321) - position).normalized()
 	else:
 		if position.x > 320:
 			clickable = false
 		velocity = (Vector2(672, position.y) - position).normalized()
 	
-	if interest >= max_interest and (velocity * delta * SPEED).length() > (Vector2(320, 320) - position).length():
-		position = Vector2(320,320)
-		enter_shop(valuable, Vector2(320,320))
+	if interest >= max_interest and (velocity * delta * SPEED).length() > (Vector2(320, 321) - position).length():
+		position = Vector2(320,321)
+		enter_shop(valuable, Vector2(320,321))
 		
 	elif (velocity * delta * SPEED).length() > (Vector2(672, position.y) - position).length():
 		position = Vector2(672, position.y)
@@ -91,7 +119,7 @@ func enter_shop(valuable, position):
 		purchase.emit(valuable, position - Vector2(0, 100))
 		interest = -1
 		clickable = false
-		position.y = randi_range(312,320)
+		position.y = randi_range(333,341)
 		show()
 		set_process(true)
 	else:
@@ -101,5 +129,6 @@ func enter_shop(valuable, position):
 
 
 func _on_timer_timeout() -> void:
-	if not $AnimationPlayer.is_playing() and $TextureProgressBar.modulate == Color(1,1,1,1):
-		$AnimationPlayer.play_backwards("progressbarsmooth",)
+	if not $TextureProgressBar/AnimationPlayer.is_playing() and $TextureProgressBar.modulate == Color(1,1,1,1):
+		
+		$TextureProgressBar/AnimationPlayer.play_backwards("progressbarsmooth",)

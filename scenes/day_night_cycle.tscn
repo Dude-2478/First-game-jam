@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://bcrnu5e5cs7xe"]
 
 [ext_resource type="Script" uid="uid://bt1oc1t83n5ei" path="res://scripts/day_night_cycle.gd" id="1_e4bus"]
+[ext_resource type="Texture2D" uid="uid://xmyly5gi3b4m" path="res://textures/sun (2).png" id="2_qf6xv"]
 
 [node name="DayNightCycle" type="CanvasModulate" unique_id=1144149398]
 script = ExtResource("1_e4bus")
@@ -8,9 +9,11 @@ script = ExtResource("1_e4bus")
 [node name="DayNightCycleUI" type="CanvasLayer" parent="." unique_id=1336002831]
 
 [node name="TextureRect" type="TextureRect" parent="DayNightCycleUI" unique_id=1683058407]
+texture_filter = 1
 offset_top = 25.0
 offset_right = 40.0
 offset_bottom = 65.0
+texture = ExtResource("2_qf6xv")
 
 [node name="Time" type="Label" parent="DayNightCycleUI" unique_id=1868725545]
 offset_top = 66.0

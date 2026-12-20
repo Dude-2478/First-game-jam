@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://tyrns0hl5m2h"]
+
+[ext_resource type="PackedScene" uid="uid://b18jwjb3qmhx1" path="res://scenes/game.tscn" id="1_vttgw"]
+[ext_resource type="Texture2D" uid="uid://cegsv7qnltqcm" path="res://textures/Nightlights_Backs21.png" id="2_3sm6k"]
+[ext_resource type="Texture2D" uid="uid://dxajltvn5k60a" path="res://textures/Houses_Backs21.png" id="3_wgl31"]
+[ext_resource type="Texture2D" uid="uid://ftw7kalfdqvp" path="res://textures/Highway_Backs21.png" id="4_f674i"]
+
+[node name="game2" unique_id=1160171888 instance=ExtResource("1_vttgw")]
+
+[node name="Lights" parent="Background" parent_id_path=PackedInt32Array(1081270176) index="1" unique_id=220059477]
+texture = ExtResource("2_3sm6k")
+
+[node name="Houses" parent="Background" parent_id_path=PackedInt32Array(1081270176) index="2" unique_id=665357486]
+texture = ExtResource("3_wgl31")
+
+[node name="Highway" parent="Background" parent_id_path=PackedInt32Array(1081270176) index="3" unique_id=2091983311]
+texture = ExtResource("4_f674i")
+
+[node name="Door" parent="Interactable" parent_id_path=PackedInt32Array(370441491) index="0" unique_id=885894972]
+position = Vector2(0, 0)
+scale = Vector2(2, 2)
+
+[node name="AdvertPoster" parent="Interactable" parent_id_path=PackedInt32Array(370441491) index="1" unique_id=865122220]
+position = Vector2(244, 303)
+
+[node name="BulletinBoard" parent="Interactable" parent_id_path=PackedInt32Array(370441491) index="2" unique_id=1381512450]
+position = Vector2(375, 299)

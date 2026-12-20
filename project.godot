@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="Electonics store"
-run/main_scene="uid://b18jwjb3qmhx1"
+run/main_scene="uid://grou7mus7iem"
 config/features=PackedStringArray("4.8", "GL Compatibility")
 config/icon="res://icon.svg"
 

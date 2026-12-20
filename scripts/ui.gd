@@ -85,7 +85,7 @@ func _on_bulletin_board_pressed() -> void:
 	TO_DO_button.disabled = true
 
 func _on_leave_button_pressed() -> void:
-	get_tree().quit()
+	get_tree().change_scene_to_file("res://scenes/main.tscn")
 
 func _on_advert_menu_pressed():
 	advert_menu.show()
@@ -162,4 +162,7 @@ func _on_option_button_item_selected(index: int) -> void:
 
 
 func _on_revolution_button_pressed() -> void:
-	
+	if get_tree().current_scene.name == 'game':
+		get_tree().change_scene_to_file("res://scenes/game_2.tscn")
+	else:
+		get_tree().change_scene_to_file("res://scenes/end.tscn")

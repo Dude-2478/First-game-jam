@@ -92,6 +92,11 @@ position = Vector2(320, 180)
 scale = Vector2(2, 2)
 texture = ExtResource("4_iywne")
 
+[node name="Signboard" type="Sprite2D" parent="Background" unique_id=819490811]
+texture_filter = 1
+position = Vector2(320, 180)
+scale = Vector2(2, 2)
+
 [node name="Interactable" type="Node2D" parent="." unique_id=370441491]
 
 [node name="Door" parent="Interactable" unique_id=885894972 instance=ExtResource("9_kvpfn")]
@@ -133,8 +138,6 @@ libraries/ = SubResource("AnimationLibrary_vtaks")
 
 [node name="AutoClick timer" type="Timer" parent="." unique_id=1192744420]
 wait_time = 0.5
-
-[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1105209288]
 
 [connection signal="gui_hide" from="." to="CanvasLayer/UI" method="_on_game_gui_hide"]
 [connection signal="daytime_change" from="DayNightCycle" to="." method="_on_day_night_cycle_daytime_change"]
