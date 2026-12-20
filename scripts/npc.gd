@@ -10,6 +10,7 @@ var rich : bool
 var evil : bool
 var charisma : float = 1
 var multiplier : float = 1.0
+
 var clickable : bool:
 	set(value):
 		clickable = value

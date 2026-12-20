@@ -13,6 +13,8 @@ signal item_1_upgrade_s()
 @onready var pause_menu: Panel = $"Pause Menu"
 @onready var advert_menu: PanelContainer = $"Advert Menu"
 
+@export var need_money : int 
+
 @export var item_1_texture : Texture2D
 @export var item_1_name : String
 
@@ -33,14 +35,28 @@ var auto_click_level:int = 0
 @export var max_auto_click_level:int
 
 func _ready():
+	$"TO-DO/VBoxContainer/money/Label".text = 'Earn ' + str(need_money) + ' for living'
 	$"Advert Menu/VBoxContainer/HBoxContainer/TextureRect".texture = item_1_texture
 	$"Advert Menu/VBoxContainer/HBoxContainer/VBoxContainer2/Label".text = item_1_name
 	
 func _on_todo_button_pressed() -> void:
+	if item_1_level == max_item_1_level:
+		$"TO-DO/VBoxContainer/items/CheckBox".button_pressed = true
+	if click_level == max_click_level:
+		$"TO-DO/VBoxContainer/work/CheckBox".button_pressed = true
+	if invite_level == max_invite_level:
+		$"TO-DO/VBoxContainer/charisma/CheckBox".button_pressed = true
+	if cash >= need_money:
+		$"TO-DO/VBoxContainer/money/CheckBox".button_pressed = true
+	
+	if $"TO-DO/VBoxContainer/items/CheckBox".button_pressed and $"TO-DO/VBoxContainer/work/CheckBox".button_pressed and $"TO-DO/VBoxContainer/charisma/CheckBox".button_pressed and $"TO-DO/VBoxContainer/money/CheckBox":
+		$"Revolution Button".show()
 	TO_DO_list.show()
 	
 	TO_DO_button.disabled = true
 	disable.emit(false)
+	
+	
 	
 func _on_game_gui_hide(bulletin_board, to_do_list,advert_poster) -> void:
 	if to_do_list:
@@ -143,3 +159,7 @@ func _on_option_button_item_selected(index: int) -> void:
 		4:
 			DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED)
 			DisplayServer.window_set_size(Vector2i(640,360))
+
+
+func _on_revolution_button_pressed() -> void:
+	

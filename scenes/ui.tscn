@@ -5,12 +5,16 @@
 [ext_resource type="FontFile" uid="uid://c6b5qntq1m3v7" path="res://fonts/BoldPixels.ttf" id="2_ktti3"]
 [ext_resource type="Texture2D" uid="uid://d257ffddlidy4" path="res://icon.svg" id="2_x4jx1"]
 [ext_resource type="Texture2D" uid="uid://d3folkpiq37va" path="res://textures/money_sign.png" id="3_p7vwb"]
+[ext_resource type="Texture2D" uid="uid://c34f2ug4dttfs" path="res://textures/To-Do menu.png" id="4_qsv74"]
+[ext_resource type="Texture2D" uid="uid://cde1sqeimdagu" path="res://textures/checked.png" id="4_vsj0x"]
+[ext_resource type="Texture2D" uid="uid://cerdbqhk8fxvq" path="res://textures/to_do_box.png" id="5_qsv74"]
 [ext_resource type="Texture2D" uid="uid://stjxyx65a5kd" path="res://textures/Pause Icon.png" id="6_8dubc"]
 [ext_resource type="Texture2D" uid="uid://ceed15rqfw3a6" path="res://textures/BuyButton.png" id="6_cgfq5"]
 [ext_resource type="Texture2D" uid="uid://b3pi3qj4ufhl6" path="res://textures/Bulletin_board_menu.png" id="7_cgfq5"]
 [ext_resource type="Texture2D" uid="uid://bchxajysh0jkv" path="res://textures/BuyButton2.png" id="8_7dvkv"]
 [ext_resource type="Texture2D" uid="uid://bdgcvexapojcd" path="res://textures/Pause_Menu.png" id="10_7dvkv"]
 [ext_resource type="Texture2D" uid="uid://bd7pi8u427yui" path="res://textures/Resume_Button.png" id="11_vdcm2"]
+[ext_resource type="Texture2D" uid="uid://bdhogvrsrnnd4" path="res://textures/Revolution.png" id="15_h1mc3"]
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_kvpfn"]
 load_path = "res://.godot/imported/Advert_poster_mmenu.png-e538f773551cabbaaf8dea6a5513e631.ctex"
@@ -32,6 +36,12 @@ grow_vertical = 2
 rotation = 0.0007225089
 mouse_filter = 2
 script = ExtResource("1_nt7q6")
+need_money = null
+item_1_name = null
+max_item_1_level = null
+max_click_level = null
+max_invite_level = null
+max_auto_click_level = null
 
 [node name="Cash counter" type="HBoxContainer" parent="." unique_id=1886410346]
 layout_mode = 0
@@ -54,8 +64,9 @@ layout_mode = 2
 texture = ExtResource("3_p7vwb")
 stretch_mode = 3
 
-[node name="TO-DO" type="PanelContainer" parent="." unique_id=1101359928]
+[node name="TO-DO" type="Panel" parent="." unique_id=1699559351]
 visible = false
+self_modulate = Color(1, 1, 1, 0)
 layout_mode = 1
 anchors_preset = 13
 anchor_left = 0.5
@@ -69,20 +80,144 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="TextureRect" type="TextureRect" parent="TO-DO" unique_id=1703702317]
-layout_mode = 2
-texture = ExtResource("2_x4jx1")
+texture_filter = 1
+layout_mode = 0
+offset_right = 240.0
+offset_bottom = 320.0
+texture = ExtResource("4_qsv74")
+
+[node name="Label" type="Label" parent="TO-DO" unique_id=1427226845]
+layout_mode = 0
+offset_top = 29.0
+offset_right = 240.0
+offset_bottom = 57.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("2_ktti3")
+theme_override_font_sizes/font_size = 32
+text = "TO-DO list"
+horizontal_alignment = 1
 
 [node name="VBoxContainer" type="VBoxContainer" parent="TO-DO" unique_id=997826022]
+custom_maximum_size = Vector2(200, 243)
+layout_mode = 0
+offset_left = 20.0
+offset_top = 57.0
+offset_right = 220.0
+offset_bottom = 300.0
+size_flags_horizontal = 4
+size_flags_vertical = 8
+
+[node name="charisma" type="HBoxContainer" parent="TO-DO/VBoxContainer" unique_id=1128357755]
+custom_minimum_size = Vector2(0, 32)
 layout_mode = 2
 
-[node name="HBoxContainer" type="HBoxContainer" parent="TO-DO/VBoxContainer" unique_id=1302166326]
+[node name="CheckBox" type="CheckBox" parent="TO-DO/VBoxContainer/charisma" unique_id=1140511820]
+texture_filter = 1
+layout_mode = 2
+theme_override_icons/checked_disabled = ExtResource("4_vsj0x")
+theme_override_icons/unchecked_disabled = ExtResource("5_qsv74")
+disabled = true
+button_mask = 0
+
+[node name="Label" type="Label" parent="TO-DO/VBoxContainer/charisma" unique_id=1013896198]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("2_ktti3")
+theme_override_font_sizes/font_size = 16
+text = "I need to be more charismatic"
+autowrap_mode = 3
+
+[node name="beer" type="HBoxContainer" parent="TO-DO/VBoxContainer" unique_id=45773020]
 layout_mode = 2
 
-[node name="TextureRect" type="TextureRect" parent="TO-DO/VBoxContainer/HBoxContainer" unique_id=1221875510]
+[node name="CheckBox" type="CheckBox" parent="TO-DO/VBoxContainer/beer" unique_id=1541215162]
+texture_filter = 1
+layout_mode = 2
+theme_override_icons/checked_disabled = ExtResource("4_vsj0x")
+theme_override_icons/unchecked_disabled = ExtResource("5_qsv74")
+disabled = true
+button_pressed = true
+button_mask = 0
+
+[node name="Label" type="Label" parent="TO-DO/VBoxContainer/beer" unique_id=2092715245]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("2_ktti3")
+theme_override_font_sizes/font_size = 16
+text = "Drink a beer"
+
+[node name="work" type="HBoxContainer" parent="TO-DO/VBoxContainer" unique_id=1682119535]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="TO-DO/VBoxContainer/HBoxContainer" unique_id=487571615]
+[node name="CheckBox" type="CheckBox" parent="TO-DO/VBoxContainer/work" unique_id=1041099293]
+texture_filter = 1
 layout_mode = 2
+theme_override_icons/checked_disabled = ExtResource("4_vsj0x")
+theme_override_icons/unchecked_disabled = ExtResource("5_qsv74")
+disabled = true
+button_mask = 0
+
+[node name="Label" type="Label" parent="TO-DO/VBoxContainer/work" unique_id=2081931226]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("2_ktti3")
+theme_override_font_sizes/font_size = 16
+text = "I need to work more"
+
+[node name="items" type="HBoxContainer" parent="TO-DO/VBoxContainer" unique_id=2146796832]
+layout_mode = 2
+
+[node name="CheckBox" type="CheckBox" parent="TO-DO/VBoxContainer/items" unique_id=1957809646]
+texture_filter = 1
+layout_mode = 2
+theme_override_icons/checked_disabled = ExtResource("4_vsj0x")
+theme_override_icons/unchecked_disabled = ExtResource("5_qsv74")
+disabled = true
+button_mask = 0
+
+[node name="Label" type="Label" parent="TO-DO/VBoxContainer/items" unique_id=283886108]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("2_ktti3")
+theme_override_font_sizes/font_size = 16
+text = "Buy all modern goods"
+autowrap_mode = 3
+
+[node name="something" type="HBoxContainer" parent="TO-DO/VBoxContainer" unique_id=1394823635]
+layout_mode = 2
+
+[node name="CheckBox" type="CheckBox" parent="TO-DO/VBoxContainer/something" unique_id=711823567]
+texture_filter = 1
+layout_mode = 2
+theme_override_icons/checked_disabled = ExtResource("4_vsj0x")
+theme_override_icons/unchecked_disabled = ExtResource("5_qsv74")
+disabled = true
+button_mask = 0
+
+[node name="Label" type="Label" parent="TO-DO/VBoxContainer/something" unique_id=1642034732]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("2_ktti3")
+theme_override_font_sizes/font_size = 16
+text = "Do something"
+
+[node name="money" type="HBoxContainer" parent="TO-DO/VBoxContainer" unique_id=421423928]
+layout_mode = 2
+
+[node name="CheckBox" type="CheckBox" parent="TO-DO/VBoxContainer/money" unique_id=1206030526]
+texture_filter = 1
+layout_mode = 2
+theme_override_icons/checked_disabled = ExtResource("4_vsj0x")
+theme_override_icons/unchecked_disabled = ExtResource("5_qsv74")
+disabled = true
+button_mask = 0
+
+[node name="Label" type="Label" parent="TO-DO/VBoxContainer/money" unique_id=255344904]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("2_ktti3")
+theme_override_font_sizes/font_size = 16
+text = "Earn "
 
 [node name="Advert Menu" type="PanelContainer" parent="." unique_id=1122397247]
 visible = false
@@ -543,6 +678,30 @@ icon = ExtResource("11_vdcm2")
 flat = true
 icon_alignment = 1
 
+[node name="Revolution Button" type="Button" parent="." unique_id=658529532]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -155.78485
+offset_top = -62.349792
+offset_right = 52.21515
+offset_bottom = 20.650208
+grow_horizontal = 0
+grow_vertical = 0
+scale = Vector2(0.75, 0.75)
+theme_override_colors/font_color = Color(0.85176873, 0.85176903, 0.8517687, 1)
+theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
+theme_override_colors/icon_normal_color = Color(0.8732984, 0.8732984, 0.8732984, 1)
+theme_override_fonts/font = ExtResource("2_ktti3")
+theme_override_font_sizes/font_size = 32
+text = "REVOLUTION"
+icon = ExtResource("15_h1mc3")
+flat = true
+icon_alignment = 1
+
 [connection signal="pressed" from="Advert Menu/VBoxContainer/HBoxContainer/VBoxContainer/Button" to="." method="item_1_upgrade"]
 [connection signal="pressed" from="BulletinBoard Menu/VBoxContainer/MoneyClick/VBoxContainer2/Button" to="." method="money_click_upgrade"]
 [connection signal="pressed" from="BulletinBoard Menu/VBoxContainer/AutoClick/VBoxContainer2/Button" to="." method="auto_click_upgrade"]
@@ -553,3 +712,4 @@ icon_alignment = 1
 [connection signal="drag_ended" from="Pause Menu/VBoxContainer/HBoxContainer/HSlider" to="." method="_on_h_slider_drag_ended"]
 [connection signal="item_selected" from="Pause Menu/VBoxContainer/HBoxContainer2/OptionButton" to="." method="_on_option_button_item_selected"]
 [connection signal="pressed" from="Pause Menu/VBoxContainer/Leave Button" to="." method="_on_leave_button_pressed"]
+[connection signal="pressed" from="Revolution Button" to="." method="_on_revolution_button_pressed"]

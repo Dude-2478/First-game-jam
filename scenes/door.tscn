@@ -1,45 +1,115 @@
 [gd_scene format=3 uid="uid://cx3w3orarlgm3"]
 
-[ext_resource type="Texture2D" uid="uid://dvnvlj6sd4u2k" path="res://textures/Door_openandclose_test.png" id="1_uvdjg"]
+[ext_resource type="Texture2D" uid="uid://dohmgyydy2c88" path="res://textures/DoorDay_Door1.png" id="1_q5w8r"]
+[ext_resource type="Texture2D" uid="uid://b2t0spsfrmh3i" path="res://textures/DoorDay_Door2.png" id="2_t58dd"]
 [ext_resource type="Script" uid="uid://cr7ou1w4hwxbm" path="res://scripts/door.gd" id="2_uvdjg"]
+[ext_resource type="Texture2D" uid="uid://c4qsgofgm8uxg" path="res://textures/DoorDay_Door3.png" id="3_ju5n0"]
+[ext_resource type="Texture2D" uid="uid://blb2iw6f86vck" path="res://textures/DoorDay_Door4.png" id="4_kgbum"]
+[ext_resource type="Texture2D" uid="uid://c2dvjq782resb" path="res://textures/DoorDay_Door5.png" id="5_pg2b6"]
+[ext_resource type="Texture2D" uid="uid://bqpvl7d04iwid" path="res://textures/DoorNight_Door1.png" id="6_ey00f"]
+[ext_resource type="Texture2D" uid="uid://d4ikpalyw38ho" path="res://textures/DoorNight_Door2.png" id="7_4ayau"]
+[ext_resource type="Texture2D" uid="uid://2ueix6wr7o5c" path="res://textures/DoorNight_Door3.png" id="8_41c0y"]
+[ext_resource type="Texture2D" uid="uid://d01f2g76h54p0" path="res://textures/DoorNight_Door4.png" id="9_j2w5t"]
+[ext_resource type="Texture2D" uid="uid://18rffvmgypjq" path="res://textures/DoorNight_Door5.png" id="10_ykb3b"]
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_uvdjg"]
-atlas = ExtResource("1_uvdjg")
-region = Rect2(0, 0, 27, 35)
+[sub_resource type="AtlasTexture" id="AtlasTexture_ey00f"]
+atlas = ExtResource("1_q5w8r")
+region = Rect2(0, 0, 320, 180)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_83dcw"]
-atlas = ExtResource("1_uvdjg")
-region = Rect2(27, 0, 27, 35)
+[sub_resource type="AtlasTexture" id="AtlasTexture_4ayau"]
+atlas = ExtResource("2_t58dd")
+region = Rect2(0, 0, 320, 180)
 
-[sub_resource type="SpriteFrames" id="SpriteFrames_uvdjg"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_41c0y"]
+atlas = ExtResource("3_ju5n0")
+region = Rect2(0, 0, 320, 180)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_j2w5t"]
+atlas = ExtResource("4_kgbum")
+region = Rect2(0, 0, 320, 180)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ykb3b"]
+atlas = ExtResource("5_pg2b6")
+region = Rect2(0, 0, 320, 180)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ali40"]
+atlas = ExtResource("6_ey00f")
+region = Rect2(0, 0, 320, 180)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dmmdo"]
+atlas = ExtResource("7_4ayau")
+region = Rect2(0, 0, 320, 180)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8m42n"]
+atlas = ExtResource("8_41c0y")
+region = Rect2(0, 0, 320, 180)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8x4x6"]
+atlas = ExtResource("9_j2w5t")
+region = Rect2(0, 0, 320, 180)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_v3jke"]
+atlas = ExtResource("10_ykb3b")
+region = Rect2(0, 0, 320, 180)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_hpvv5"]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_uvdjg")
+"texture": SubResource("AtlasTexture_ey00f")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_83dcw")
+"texture": SubResource("AtlasTexture_4ayau")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_41c0y")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_j2w5t")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ykb3b")
 }],
-"loop": 1,
-"name": &"default",
+"loop": 0,
+"name": &"day",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ali40")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dmmdo")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8m42n")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8x4x6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_v3jke")
+}],
+"loop": 0,
+"name": &"night",
 "speed": 5.0
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_hpvv5"]
-size = Vector2(27, 35)
+size = Vector2(22, 37)
 
 [node name="Door" type="AnimatedSprite2D" unique_id=1218738183]
 texture_filter = 1
 scale = Vector2(2, 2)
-sprite_frames = SubResource("SpriteFrames_uvdjg")
-frame_progress = 0.06626606
+sprite_frames = SubResource("SpriteFrames_hpvv5")
+animation = &"night"
 centered = false
 script = ExtResource("2_uvdjg")
 
 [node name="Area2D" type="Area2D" parent="." unique_id=1363153734]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=821375576]
-position = Vector2(13.5, 17.5)
+position = Vector2(154, 151.5)
 shape = SubResource("RectangleShape2D_hpvv5")
 
 [connection signal="input_event" from="Area2D" to="." method="_on_area_2d_input_event"]
