@@ -30,7 +30,7 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_fonts/font = ExtResource("1_mwn6m")
 theme_override_font_sizes/font_size = 24
-text = "Thanks for playing our first game from our first game jam! We haven't finished it yet, but we'll keep working on it.
+text = "Thanks for playing our first game from our first game jam! We haven't finished it yet and we have a lot of bugs, but we'll keep working on it.
 "
 horizontal_alignment = 1
 autowrap_mode = 2

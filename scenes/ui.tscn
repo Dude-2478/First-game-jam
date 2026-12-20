@@ -239,21 +239,21 @@ theme_override_font_sizes/font_size = 64
 text = "GOODS"
 horizontal_alignment = 1
 
-[node name="HBoxContainer" type="HBoxContainer" parent="Advert Menu/VBoxContainer" unique_id=1729574176]
+[node name="Item1" type="HBoxContainer" parent="Advert Menu/VBoxContainer" unique_id=1729574176]
 custom_minimum_size = Vector2(230, 0)
 layout_mode = 2
 size_flags_horizontal = 4
 
-[node name="TextureRect" type="TextureRect" parent="Advert Menu/VBoxContainer/HBoxContainer" unique_id=1079632421]
+[node name="TextureRect" type="TextureRect" parent="Advert Menu/VBoxContainer/Item1" unique_id=1079632421]
 layout_mode = 2
 size_flags_horizontal = 6
 expand_mode = 2
 stretch_mode = 4
 
-[node name="VBoxContainer2" type="VBoxContainer" parent="Advert Menu/VBoxContainer/HBoxContainer" unique_id=1407374935]
+[node name="VBoxContainer2" type="VBoxContainer" parent="Advert Menu/VBoxContainer/Item1" unique_id=1407374935]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="Advert Menu/VBoxContainer/HBoxContainer/VBoxContainer2" unique_id=1532863050]
+[node name="Label" type="Label" parent="Advert Menu/VBoxContainer/Item1/VBoxContainer2" unique_id=1532863050]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_colors/font_color = Color(1, 0.4745098, 0.3019608, 1)
@@ -262,17 +262,17 @@ theme_override_font_sizes/font_size = 20
 text = "Item 1"
 horizontal_alignment = 1
 
-[node name="Label2" type="Label" parent="Advert Menu/VBoxContainer/HBoxContainer/VBoxContainer2" unique_id=450895519]
+[node name="Label2" type="Label" parent="Advert Menu/VBoxContainer/Item1/VBoxContainer2" unique_id=450895519]
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 0.4745098, 0.3019608, 1)
 theme_override_fonts/font = ExtResource("2_ktti3")
 theme_override_font_sizes/font_size = 8
 text = "+ 0.2 cash multiplieer from clients"
 
-[node name="VBoxContainer" type="VBoxContainer" parent="Advert Menu/VBoxContainer/HBoxContainer" unique_id=1495887593]
+[node name="VBoxContainer" type="VBoxContainer" parent="Advert Menu/VBoxContainer/Item1" unique_id=1495887593]
 layout_mode = 2
 
-[node name="Button" type="Button" parent="Advert Menu/VBoxContainer/HBoxContainer/VBoxContainer" unique_id=372339520]
+[node name="Button" type="Button" parent="Advert Menu/VBoxContainer/Item1/VBoxContainer" unique_id=372339520]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_colors/font_color = Color(0.9340804, 0.9340805, 0.9340802, 1)
@@ -292,7 +292,7 @@ icon = ExtResource("6_cgfq5")
 flat = true
 icon_alignment = 1
 
-[node name="Label2" type="Label" parent="Advert Menu/VBoxContainer/HBoxContainer/VBoxContainer" unique_id=1285990548]
+[node name="Label2" type="Label" parent="Advert Menu/VBoxContainer/Item1/VBoxContainer" unique_id=1285990548]
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 0.4745098, 0.3019608, 1)
 theme_override_fonts/font = ExtResource("2_ktti3")
@@ -300,40 +300,40 @@ theme_override_font_sizes/font_size = 12
 text = "Cost:50"
 horizontal_alignment = 1
 
-[node name="HBoxContainer2" type="HBoxContainer" parent="Advert Menu/VBoxContainer" unique_id=2093678821]
+[node name="Item2" type="HBoxContainer" parent="Advert Menu/VBoxContainer" unique_id=2093678821]
 custom_minimum_size = Vector2(230, 0)
 layout_mode = 2
 size_flags_horizontal = 4
 
-[node name="TextureRect" type="TextureRect" parent="Advert Menu/VBoxContainer/HBoxContainer2" unique_id=1467701744]
+[node name="TextureRect" type="TextureRect" parent="Advert Menu/VBoxContainer/Item2" unique_id=1467701744]
 layout_mode = 2
 size_flags_horizontal = 6
 expand_mode = 2
 stretch_mode = 4
 
-[node name="VBoxContainer2" type="VBoxContainer" parent="Advert Menu/VBoxContainer/HBoxContainer2" unique_id=1132199656]
+[node name="VBoxContainer2" type="VBoxContainer" parent="Advert Menu/VBoxContainer/Item2" unique_id=1132199656]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="Advert Menu/VBoxContainer/HBoxContainer2/VBoxContainer2" unique_id=719225657]
+[node name="Label" type="Label" parent="Advert Menu/VBoxContainer/Item2/VBoxContainer2" unique_id=719225657]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_colors/font_color = Color(1, 0.4745098, 0.3019608, 1)
 theme_override_fonts/font = ExtResource("2_ktti3")
 theme_override_font_sizes/font_size = 20
-text = "Item 1"
+text = "Item 2"
 horizontal_alignment = 1
 
-[node name="Label2" type="Label" parent="Advert Menu/VBoxContainer/HBoxContainer2/VBoxContainer2" unique_id=1406961537]
+[node name="Label2" type="Label" parent="Advert Menu/VBoxContainer/Item2/VBoxContainer2" unique_id=1406961537]
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 0.4745098, 0.3019608, 1)
 theme_override_fonts/font = ExtResource("2_ktti3")
 theme_override_font_sizes/font_size = 8
-text = "+ 0.2 cash multiplieer from clients"
+text = "+ 0.25 cash multiplieer from clients"
 
-[node name="VBoxContainer" type="VBoxContainer" parent="Advert Menu/VBoxContainer/HBoxContainer2" unique_id=1210808158]
+[node name="VBoxContainer" type="VBoxContainer" parent="Advert Menu/VBoxContainer/Item2" unique_id=1210808158]
 layout_mode = 2
 
-[node name="Button" type="Button" parent="Advert Menu/VBoxContainer/HBoxContainer2/VBoxContainer" unique_id=1257997044]
+[node name="Button" type="Button" parent="Advert Menu/VBoxContainer/Item2/VBoxContainer" unique_id=1257997044]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_colors/font_color = Color(0.9340804, 0.9340805, 0.9340802, 1)
@@ -353,29 +353,29 @@ icon = ExtResource("6_cgfq5")
 flat = true
 icon_alignment = 1
 
-[node name="Label2" type="Label" parent="Advert Menu/VBoxContainer/HBoxContainer2/VBoxContainer" unique_id=1531206096]
+[node name="Label2" type="Label" parent="Advert Menu/VBoxContainer/Item2/VBoxContainer" unique_id=1531206096]
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 0.4745098, 0.3019608, 1)
 theme_override_fonts/font = ExtResource("2_ktti3")
 theme_override_font_sizes/font_size = 12
-text = "Cost:50"
+text = "Cost:100"
 horizontal_alignment = 1
 
-[node name="HBoxContainer3" type="HBoxContainer" parent="Advert Menu/VBoxContainer" unique_id=425443150]
+[node name="Item3" type="HBoxContainer" parent="Advert Menu/VBoxContainer" unique_id=425443150]
 custom_minimum_size = Vector2(230, 0)
 layout_mode = 2
 size_flags_horizontal = 4
 
-[node name="TextureRect" type="TextureRect" parent="Advert Menu/VBoxContainer/HBoxContainer3" unique_id=669342226]
+[node name="TextureRect" type="TextureRect" parent="Advert Menu/VBoxContainer/Item3" unique_id=669342226]
 layout_mode = 2
 size_flags_horizontal = 6
 expand_mode = 2
 stretch_mode = 4
 
-[node name="VBoxContainer2" type="VBoxContainer" parent="Advert Menu/VBoxContainer/HBoxContainer3" unique_id=470101960]
+[node name="VBoxContainer2" type="VBoxContainer" parent="Advert Menu/VBoxContainer/Item3" unique_id=470101960]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="Advert Menu/VBoxContainer/HBoxContainer3/VBoxContainer2" unique_id=1514061303]
+[node name="Label" type="Label" parent="Advert Menu/VBoxContainer/Item3/VBoxContainer2" unique_id=1514061303]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_colors/font_color = Color(1, 0.4745098, 0.3019608, 1)
@@ -384,17 +384,17 @@ theme_override_font_sizes/font_size = 20
 text = "Item 1"
 horizontal_alignment = 1
 
-[node name="Label2" type="Label" parent="Advert Menu/VBoxContainer/HBoxContainer3/VBoxContainer2" unique_id=2008049802]
+[node name="Label2" type="Label" parent="Advert Menu/VBoxContainer/Item3/VBoxContainer2" unique_id=2008049802]
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 0.4745098, 0.3019608, 1)
 theme_override_fonts/font = ExtResource("2_ktti3")
 theme_override_font_sizes/font_size = 8
-text = "+ 0.2 cash multiplieer from clients"
+text = "+ 0.3 cash multiplieer from clients"
 
-[node name="VBoxContainer" type="VBoxContainer" parent="Advert Menu/VBoxContainer/HBoxContainer3" unique_id=1524304920]
+[node name="VBoxContainer" type="VBoxContainer" parent="Advert Menu/VBoxContainer/Item3" unique_id=1524304920]
 layout_mode = 2
 
-[node name="Button" type="Button" parent="Advert Menu/VBoxContainer/HBoxContainer3/VBoxContainer" unique_id=100768531]
+[node name="Button" type="Button" parent="Advert Menu/VBoxContainer/Item3/VBoxContainer" unique_id=100768531]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_colors/font_color = Color(0.9340804, 0.9340805, 0.9340802, 1)
@@ -414,29 +414,29 @@ icon = ExtResource("6_cgfq5")
 flat = true
 icon_alignment = 1
 
-[node name="Label2" type="Label" parent="Advert Menu/VBoxContainer/HBoxContainer3/VBoxContainer" unique_id=476852938]
+[node name="Label2" type="Label" parent="Advert Menu/VBoxContainer/Item3/VBoxContainer" unique_id=476852938]
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 0.4745098, 0.3019608, 1)
 theme_override_fonts/font = ExtResource("2_ktti3")
 theme_override_font_sizes/font_size = 12
-text = "Cost:50"
+text = "Cost:130"
 horizontal_alignment = 1
 
-[node name="HBoxContainer4" type="HBoxContainer" parent="Advert Menu/VBoxContainer" unique_id=1999224516]
+[node name="Item4" type="HBoxContainer" parent="Advert Menu/VBoxContainer" unique_id=1999224516]
 custom_minimum_size = Vector2(230, 0)
 layout_mode = 2
 size_flags_horizontal = 4
 
-[node name="TextureRect" type="TextureRect" parent="Advert Menu/VBoxContainer/HBoxContainer4" unique_id=1682420254]
+[node name="TextureRect" type="TextureRect" parent="Advert Menu/VBoxContainer/Item4" unique_id=1682420254]
 layout_mode = 2
 size_flags_horizontal = 6
 expand_mode = 2
 stretch_mode = 4
 
-[node name="VBoxContainer2" type="VBoxContainer" parent="Advert Menu/VBoxContainer/HBoxContainer4" unique_id=2125831860]
+[node name="VBoxContainer2" type="VBoxContainer" parent="Advert Menu/VBoxContainer/Item4" unique_id=2125831860]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="Advert Menu/VBoxContainer/HBoxContainer4/VBoxContainer2" unique_id=1443877923]
+[node name="Label" type="Label" parent="Advert Menu/VBoxContainer/Item4/VBoxContainer2" unique_id=1443877923]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_colors/font_color = Color(1, 0.4745098, 0.3019608, 1)
@@ -445,17 +445,17 @@ theme_override_font_sizes/font_size = 20
 text = "Item 1"
 horizontal_alignment = 1
 
-[node name="Label2" type="Label" parent="Advert Menu/VBoxContainer/HBoxContainer4/VBoxContainer2" unique_id=1870001721]
+[node name="Label2" type="Label" parent="Advert Menu/VBoxContainer/Item4/VBoxContainer2" unique_id=1870001721]
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 0.4745098, 0.3019608, 1)
 theme_override_fonts/font = ExtResource("2_ktti3")
 theme_override_font_sizes/font_size = 8
-text = "+ 0.2 cash multiplieer from clients"
+text = "+ 0.35 cash multiplieer from clients"
 
-[node name="VBoxContainer" type="VBoxContainer" parent="Advert Menu/VBoxContainer/HBoxContainer4" unique_id=1919156290]
+[node name="VBoxContainer" type="VBoxContainer" parent="Advert Menu/VBoxContainer/Item4" unique_id=1919156290]
 layout_mode = 2
 
-[node name="Button" type="Button" parent="Advert Menu/VBoxContainer/HBoxContainer4/VBoxContainer" unique_id=475712929]
+[node name="Button" type="Button" parent="Advert Menu/VBoxContainer/Item4/VBoxContainer" unique_id=475712929]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_colors/font_color = Color(0.9340804, 0.9340805, 0.9340802, 1)
@@ -475,12 +475,12 @@ icon = ExtResource("6_cgfq5")
 flat = true
 icon_alignment = 1
 
-[node name="Label2" type="Label" parent="Advert Menu/VBoxContainer/HBoxContainer4/VBoxContainer" unique_id=1944725668]
+[node name="Label2" type="Label" parent="Advert Menu/VBoxContainer/Item4/VBoxContainer" unique_id=1944725668]
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 0.4745098, 0.3019608, 1)
 theme_override_fonts/font = ExtResource("2_ktti3")
 theme_override_font_sizes/font_size = 12
-text = "Cost:50"
+text = "Cost:160"
 horizontal_alignment = 1
 
 [node name="BulletinBoard Menu" type="PanelContainer" parent="." unique_id=73013643]
@@ -880,7 +880,10 @@ icon = ExtResource("15_h1mc3")
 flat = true
 icon_alignment = 1
 
-[connection signal="pressed" from="Advert Menu/VBoxContainer/HBoxContainer/VBoxContainer/Button" to="." method="item_1_upgrade"]
+[connection signal="pressed" from="Advert Menu/VBoxContainer/Item1/VBoxContainer/Button" to="." method="item_1_upgrade"]
+[connection signal="pressed" from="Advert Menu/VBoxContainer/Item2/VBoxContainer/Button" to="." method="item_2_upgrade"]
+[connection signal="pressed" from="Advert Menu/VBoxContainer/Item3/VBoxContainer/Button" to="." method="item_3_upgrade"]
+[connection signal="pressed" from="Advert Menu/VBoxContainer/Item4/VBoxContainer/Button" to="." method="item_4_upgrade"]
 [connection signal="pressed" from="BulletinBoard Menu/VBoxContainer/MoneyClick/VBoxContainer2/Button" to="." method="money_click_upgrade"]
 [connection signal="pressed" from="BulletinBoard Menu/VBoxContainer/AutoClick/VBoxContainer2/Button" to="." method="auto_click_upgrade"]
 [connection signal="pressed" from="BulletinBoard Menu/VBoxContainer/InviteClick/VBoxContainer2/Button" to="." method="invite_click_upgrade"]

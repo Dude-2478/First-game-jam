@@ -9,8 +9,13 @@
 [ext_resource type="Texture2D" uid="uid://r102vir7hh" path="res://textures/higway_backs1.png" id="4_iywne"]
 [ext_resource type="PackedScene" uid="uid://duy8ii1bwakj1" path="res://scenes/bulletin_board.tscn" id="5_u5sy4"]
 [ext_resource type="Script" uid="uid://cy5lilb75uomf" path="res://scripts/npc_spawner.gd" id="6_0tnpc"]
+[ext_resource type="Texture2D" uid="uid://df16xrkmwf7f8" path="res://textures/SignBoard.png" id="7_ca42v"]
 [ext_resource type="PackedScene" uid="uid://cs4u57e5pvl0d" path="res://scenes/advert_poster.tscn" id="8_vtaks"]
 [ext_resource type="PackedScene" uid="uid://cx3w3orarlgm3" path="res://scenes/door.tscn" id="9_kvpfn"]
+[ext_resource type="Texture2D" uid="uid://dg6xc1073grkg" path="res://textures/CPU1_sprite_1.png" id="12_ir15t"]
+[ext_resource type="Texture2D" uid="uid://cnd202y2568ej" path="res://textures/RAM1_sprite_1.png" id="13_ca42v"]
+[ext_resource type="Texture2D" uid="uid://bq1fcei68ml38" path="res://textures/Viduha1_sprite_1.png" id="14_rysoc"]
+[ext_resource type="Texture2D" uid="uid://b36cwfg71bjvv" path="res://textures/Materinka1_sprite_1.png" id="15_ssvqc"]
 
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_0tnpc"]
 blend_mode = 1
@@ -58,6 +63,7 @@ script = ExtResource("1_uwrxv")
 
 [node name="DayNightCycle" parent="." unique_id=1144149398 instance=ExtResource("3_lnu2h")]
 process_mode = 1
+seconds_per_hour = 5.0
 night_color = Color(0.42018852, 0.42616993, 0.6676546, 1)
 metadata/_edit_lock_ = true
 
@@ -94,8 +100,9 @@ texture = ExtResource("4_iywne")
 
 [node name="Signboard" type="Sprite2D" parent="Background" unique_id=819490811]
 texture_filter = 1
-position = Vector2(320, 180)
-scale = Vector2(2, 2)
+position = Vector2(317, 193)
+scale = Vector2(0.75, 0.75)
+texture = ExtResource("7_ca42v")
 
 [node name="Interactable" type="Node2D" parent="." unique_id=370441491]
 
@@ -123,8 +130,18 @@ autostart = true
 
 [node name="UI" parent="CanvasLayer" unique_id=1253470048 instance=ExtResource("2_yqjtg")]
 need_money = 1000
-item_1_name = "FLOPPY DISK"
+item_1_texture = ExtResource("12_ir15t")
+item_1_name = "CPU"
+item_2_texture = ExtResource("13_ca42v")
+item_2_name = "RAAM"
+item_3_texture = ExtResource("14_rysoc")
+item_3_name = "GPU"
+item_4_texture = ExtResource("15_ssvqc")
+item_4_name = "Motherboard"
 max_item_1_level = 2
+max_item_2_level = 1
+max_item_3_level = 1
+max_item_4_level = 1
 max_click_level = 3
 max_invite_level = 1
 max_auto_click_level = 2
@@ -152,5 +169,8 @@ wait_time = 0.5
 [connection signal="invite_click_upgrade_s" from="CanvasLayer/UI" to="." method="_on_ui_invite_click_upgrade_s"]
 [connection signal="invite_click_upgrade_s" from="CanvasLayer/UI" to="NPCSpawner" method="_on_ui_invite_click_upgrade_s"]
 [connection signal="item_1_upgrade_s" from="CanvasLayer/UI" to="NPCSpawner" method="_on_ui_item_1_upgrade_s"]
+[connection signal="item_2_upgrade_s" from="CanvasLayer/UI" to="NPCSpawner" method="_on_ui_item_2_upgrade_s"]
+[connection signal="item_3_upgrade_s" from="CanvasLayer/UI" to="NPCSpawner" method="_on_ui_item_3_upgrade_s"]
+[connection signal="item_4_upgrade_s" from="CanvasLayer/UI" to="NPCSpawner" method="_on_ui_item_4_upgrade_s"]
 [connection signal="money_click_upgrade_s" from="CanvasLayer/UI" to="." method="_on_ui_money_click_upgrade_s"]
 [connection signal="timeout" from="AutoClick timer" to="." method="_on_auto_click_timer_timeout"]

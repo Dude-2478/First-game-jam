@@ -4,6 +4,11 @@
 [ext_resource type="Texture2D" uid="uid://cegsv7qnltqcm" path="res://textures/Nightlights_Backs21.png" id="2_3sm6k"]
 [ext_resource type="Texture2D" uid="uid://dxajltvn5k60a" path="res://textures/Houses_Backs21.png" id="3_wgl31"]
 [ext_resource type="Texture2D" uid="uid://ftw7kalfdqvp" path="res://textures/Highway_Backs21.png" id="4_f674i"]
+[ext_resource type="Texture2D" uid="uid://cxg7pg5dy262k" path="res://textures/Graffity_Backs21.png" id="5_wgl31"]
+[ext_resource type="Texture2D" uid="uid://bllfyfxmo877j" path="res://textures/CPU2_sprite_1.png" id="6_f674i"]
+[ext_resource type="Texture2D" uid="uid://b83t1me3s4rpn" path="res://textures/RAM2_sprite_1.png" id="7_c45dc"]
+[ext_resource type="Texture2D" uid="uid://c604gl3ifd042" path="res://textures/Viduha2_sprite_1.png" id="8_b4gt0"]
+[ext_resource type="Texture2D" uid="uid://c17gaq8dpww21" path="res://textures/Materinka2_sprite_1.png" id="9_kmooo"]
 
 [node name="game2" unique_id=1160171888 instance=ExtResource("1_vttgw")]
 
@@ -16,12 +21,35 @@ texture = ExtResource("3_wgl31")
 [node name="Highway" parent="Background" parent_id_path=PackedInt32Array(1081270176) index="3" unique_id=2091983311]
 texture = ExtResource("4_f674i")
 
+[node name="Signboard" parent="Background" parent_id_path=PackedInt32Array(1081270176) index="4" unique_id=819490811]
+position = Vector2(308, 224)
+scale = Vector2(0.5, 0.5)
+
+[node name="Graffiti" type="Sprite2D" parent="Background" parent_id_path=PackedInt32Array(1081270176) index="5" unique_id=630311793]
+texture_filter = 1
+position = Vector2(320, 180)
+scale = Vector2(2, 2)
+texture = ExtResource("5_wgl31")
+
 [node name="Door" parent="Interactable" parent_id_path=PackedInt32Array(370441491) index="0" unique_id=885894972]
 position = Vector2(0, 0)
 scale = Vector2(2, 2)
 
 [node name="AdvertPoster" parent="Interactable" parent_id_path=PackedInt32Array(370441491) index="1" unique_id=865122220]
-position = Vector2(244, 303)
+position = Vector2(143, 303)
 
 [node name="BulletinBoard" parent="Interactable" parent_id_path=PackedInt32Array(370441491) index="2" unique_id=1381512450]
 position = Vector2(375, 299)
+
+[node name="UI" parent="CanvasLayer" parent_id_path=PackedInt32Array(988379909) index="0" unique_id=1253470048]
+need_money = 10000
+item_1_texture = ExtResource("6_f674i")
+item_2_texture = ExtResource("7_c45dc")
+item_3_texture = ExtResource("8_b4gt0")
+item_4_texture = ExtResource("9_kmooo")
+max_item_1_level = 3
+max_item_2_level = 2
+max_item_3_level = 2
+max_item_4_level = 2
+max_invite_level = 2
+max_auto_click_level = 4

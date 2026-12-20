@@ -37,7 +37,6 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func _on_day_night_cycle_daytime_change(day_time: Variant) -> void:
 	time_of_day = day_time
-	gui_hide.emit(true, false, true)
 
 func money_update(value, position):
 	cash += value

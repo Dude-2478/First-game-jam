@@ -35,3 +35,15 @@ func _on_ui_invite_click_upgrade_s(cost) -> void:
 
 func _on_ui_item_1_upgrade_s() -> void:
 	multiplier += 0.2
+
+
+func _on_ui_item_2_upgrade_s() -> void:
+	multiplier += 0.25
+
+
+func _on_ui_item_3_upgrade_s() -> void:
+	multiplier += 0.3
+
+
+func _on_ui_item_4_upgrade_s() -> void:
+	multiplier += 0.35
