@@ -3,7 +3,7 @@ extends Node
 var npc_preload = preload('res://scenes/npc.tscn')
 
 var time_of_day := true
-
+var interest_per_click := 1
 @export var level : int
 
 func spawnNPC():
@@ -14,6 +14,7 @@ func spawnNPC():
 			npc.set('rich', true)
 		elif randf_range(0, 1) > 0.7:
 			npc.set('evil', true)
+	npc.set('charisma', interest_per_click)
 	npc.connect('purchase', get_parent().money_update)
 	$".".add_child(npc)
 	
@@ -26,3 +27,6 @@ func _on_day_night_cycle_daytime_change(day_time: Variant) -> void:
 func _on_timer_timeout() -> void:
 	spawnNPC()
 	$Timer.start(randf_range(1, 2))
+
+func _on_ui_invite_click_upgrade_s(cost) -> void:
+	interest_per_click += 1

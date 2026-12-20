@@ -89,6 +89,7 @@ func enter_shop(valuable, position):
 		purchase.emit(valuable, position - Vector2(0, 100))
 		interest = -1
 		clickable = false
+		position.y = randi_range(312,320)
 		show()
 		set_process(true)
 	else:

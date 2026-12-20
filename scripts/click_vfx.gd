@@ -11,6 +11,6 @@ func _ready() -> void:
 		add_theme_color_override('font_color', Color(0.949, 0.188, 0.145, 1.0))
 	
 	$AnimationPlayer.play("+money_vfx")
-	await get_tree().create_timer(0.4).timeout
+	await get_tree().create_timer(0.6).timeout
 	queue_free()
 	

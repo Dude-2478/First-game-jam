@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://duy8ii1bwakj1"]
 
-[ext_resource type="Texture2D" uid="uid://bnbr8ur32gkbu" path="res://textures/bulletin board_backs1.png" id="1_cf0hf"]
+[ext_resource type="Texture2D" uid="uid://dfh78065a20vr" path="res://textures/bulletin board_backs1_2.png" id="1_yoo08"]
 [ext_resource type="Script" uid="uid://bani4xgg17jmg" path="res://scripts/bulletin_board.gd" id="2_yoo08"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_cf0hf"]
@@ -8,7 +8,7 @@ size = Vector2(70, 50)
 
 [node name="BulletinBoard" type="Sprite2D" unique_id=1381512450]
 texture_filter = 1
-texture = ExtResource("1_cf0hf")
+texture = ExtResource("1_yoo08")
 script = ExtResource("2_yoo08")
 
 [node name="Area2D" type="Area2D" parent="." unique_id=896957144]

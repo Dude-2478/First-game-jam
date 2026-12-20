@@ -4,11 +4,12 @@
 [ext_resource type="Texture2D" uid="uid://bk5ehk2x3rhas" path="res://textures/To-Do list.png" id="2_gdt2y"]
 [ext_resource type="FontFile" uid="uid://c6b5qntq1m3v7" path="res://fonts/BoldPixels.ttf" id="2_ktti3"]
 [ext_resource type="Texture2D" uid="uid://d257ffddlidy4" path="res://icon.svg" id="2_x4jx1"]
-[ext_resource type="Texture2D" uid="uid://baja7mknyljia" path="res://textures/sky_day_backs1.png" id="3_8dubc"]
 [ext_resource type="Texture2D" uid="uid://d3folkpiq37va" path="res://textures/money_sign.png" id="3_p7vwb"]
 [ext_resource type="Texture2D" uid="uid://do7v75dkcy804" path="res://textures/Advert_poster_mmenu.png" id="5_ktti3"]
 [ext_resource type="Texture2D" uid="uid://stjxyx65a5kd" path="res://textures/Pause Icon.png" id="6_8dubc"]
 [ext_resource type="Texture2D" uid="uid://ceed15rqfw3a6" path="res://textures/BuyButton.png" id="6_cgfq5"]
+[ext_resource type="Texture2D" uid="uid://b3pi3qj4ufhl6" path="res://textures/Bulletin_board_menu.png" id="7_cgfq5"]
+[ext_resource type="Texture2D" uid="uid://bchxajysh0jkv" path="res://textures/BuyButton2.png" id="8_7dvkv"]
 
 [sub_resource type="InputEventKey" id="InputEventKey_p7vwb"]
 device = -1
@@ -79,7 +80,6 @@ layout_mode = 2
 layout_mode = 2
 
 [node name="Advert Menu" type="PanelContainer" parent="." unique_id=1122397247]
-visible = false
 self_modulate = Color(1, 1, 1, 0)
 texture_filter = 1
 layout_mode = 0
@@ -95,7 +95,6 @@ texture = ExtResource("5_ktti3")
 [node name="VBoxContainer" type="VBoxContainer" parent="Advert Menu" unique_id=1969057031]
 custom_minimum_size = Vector2(230, 280)
 layout_mode = 2
-size_flags_horizontal = 4
 size_flags_vertical = 4
 
 [node name="Label" type="Label" parent="Advert Menu/VBoxContainer" unique_id=2053780223]
@@ -108,6 +107,7 @@ horizontal_alignment = 1
 
 [node name="HBoxContainer" type="HBoxContainer" parent="Advert Menu/VBoxContainer" unique_id=1729574176]
 layout_mode = 2
+size_flags_horizontal = 4
 
 [node name="TextureRect" type="TextureRect" parent="Advert Menu/VBoxContainer/HBoxContainer" unique_id=1079632421]
 layout_mode = 2
@@ -134,7 +134,83 @@ theme_override_colors/font_pressed_color = Color(0.90359825, 0.90359825, 0.90359
 theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
 theme_override_colors/icon_normal_color = Color(1, 0.8352941, 0.78431374, 1)
 theme_override_colors/icon_focus_color = Color(1, 0.8352941, 0.78431374, 1)
-theme_override_colors/icon_pressed_color = Color(1, 0.8352941, 0.78431374, 1)
+theme_override_colors/icon_pressed_color = Color(1, 0.70666957, 0.6159891, 1)
+theme_override_colors/icon_hover_color = Color(1, 0.8352941, 0.78431374, 1)
+theme_override_colors/icon_hover_pressed_color = Color(1, 0.8352941, 0.78431374, 1)
+theme_override_fonts/font = ExtResource("2_ktti3")
+text = "BUY"
+icon = ExtResource("6_cgfq5")
+flat = true
+icon_alignment = 1
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="Advert Menu/VBoxContainer" unique_id=1390642591]
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="TextureRect" type="TextureRect" parent="Advert Menu/VBoxContainer/HBoxContainer2" unique_id=1566852579]
+layout_mode = 2
+size_flags_horizontal = 6
+texture = ExtResource("2_x4jx1")
+expand_mode = 2
+stretch_mode = 4
+
+[node name="Label" type="Label" parent="Advert Menu/VBoxContainer/HBoxContainer2" unique_id=149087808]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(1, 0.4745098, 0.3019608, 1)
+theme_override_fonts/font = ExtResource("2_ktti3")
+theme_override_font_sizes/font_size = 24
+text = "FLOPPY DISK"
+horizontal_alignment = 1
+
+[node name="Button" type="Button" parent="Advert Menu/VBoxContainer/HBoxContainer2" unique_id=1039601450]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.9340804, 0.9340805, 0.9340802, 1)
+theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(0.90359825, 0.90359825, 0.9035982, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/icon_normal_color = Color(1, 0.8352941, 0.78431374, 1)
+theme_override_colors/icon_focus_color = Color(1, 0.8352941, 0.78431374, 1)
+theme_override_colors/icon_pressed_color = Color(1, 0.70666957, 0.6159891, 1)
+theme_override_colors/icon_hover_color = Color(1, 0.8352941, 0.78431374, 1)
+theme_override_colors/icon_hover_pressed_color = Color(1, 0.8352941, 0.78431374, 1)
+theme_override_fonts/font = ExtResource("2_ktti3")
+text = "BUY"
+icon = ExtResource("6_cgfq5")
+flat = true
+icon_alignment = 1
+
+[node name="HBoxContainer3" type="HBoxContainer" parent="Advert Menu/VBoxContainer" unique_id=376426167]
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="TextureRect" type="TextureRect" parent="Advert Menu/VBoxContainer/HBoxContainer3" unique_id=1286600382]
+layout_mode = 2
+size_flags_horizontal = 6
+texture = ExtResource("2_x4jx1")
+expand_mode = 2
+stretch_mode = 4
+
+[node name="Label" type="Label" parent="Advert Menu/VBoxContainer/HBoxContainer3" unique_id=1371952016]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(1, 0.4745098, 0.3019608, 1)
+theme_override_fonts/font = ExtResource("2_ktti3")
+theme_override_font_sizes/font_size = 24
+text = "FLOPPY DISK"
+horizontal_alignment = 1
+
+[node name="Button" type="Button" parent="Advert Menu/VBoxContainer/HBoxContainer3" unique_id=1281536679]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.9340804, 0.9340805, 0.9340802, 1)
+theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(0.90359825, 0.90359825, 0.9035982, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/icon_normal_color = Color(1, 0.8352941, 0.78431374, 1)
+theme_override_colors/icon_focus_color = Color(1, 0.8352941, 0.78431374, 1)
+theme_override_colors/icon_pressed_color = Color(1, 0.70666957, 0.6159891, 1)
 theme_override_colors/icon_hover_color = Color(1, 0.8352941, 0.78431374, 1)
 theme_override_colors/icon_hover_pressed_color = Color(1, 0.8352941, 0.78431374, 1)
 theme_override_fonts/font = ExtResource("2_ktti3")
@@ -145,6 +221,7 @@ icon_alignment = 1
 
 [node name="BulletinBoard Menu" type="PanelContainer" parent="." unique_id=73013643]
 visible = false
+self_modulate = Color(1, 1, 1, 0)
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -152,20 +229,30 @@ anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
 offset_left = -120.0
-offset_top = -80.0
+offset_top = -110.0
 offset_right = 120.0
-offset_bottom = 80.0
+offset_bottom = 110.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="VBoxContainer" type="VBoxContainer" parent="BulletinBoard Menu" unique_id=1959124625]
+[node name="TextureRect" type="TextureRect" parent="BulletinBoard Menu" unique_id=377079231]
+texture_filter = 1
 layout_mode = 2
+texture = ExtResource("7_cgfq5")
 
-[node name="Label" type="TextureRect" parent="BulletinBoard Menu/VBoxContainer" unique_id=1344994260]
+[node name="VBoxContainer" type="VBoxContainer" parent="BulletinBoard Menu" unique_id=1959124625]
+custom_minimum_size = Vector2(228, 200)
 layout_mode = 2
-size_flags_vertical = 3
-texture = ExtResource("3_8dubc")
-expand_mode = 1
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="Label" type="Label" parent="BulletinBoard Menu/VBoxContainer" unique_id=503222619]
+layout_mode = 2
+size_flags_vertical = 0
+theme_override_fonts/font = ExtResource("2_ktti3")
+theme_override_font_sizes/font_size = 32
+text = "UPGRADES"
+horizontal_alignment = 1
 
 [node name="HBoxContainer" type="HBoxContainer" parent="BulletinBoard Menu/VBoxContainer" unique_id=1430507774]
 layout_mode = 2
@@ -183,12 +270,30 @@ layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 1
 size_flags_stretch_ratio = 2.0
-text = "Click upgrade"
+theme_override_fonts/font = ExtResource("2_ktti3")
+theme_override_font_sizes/font_size = 20
+text = "Money Click"
+horizontal_alignment = 1
+vertical_alignment = 1
 
-[node name="Button" type="Button" parent="BulletinBoard Menu/VBoxContainer/HBoxContainer" unique_id=2132190011]
+[node name="Button" type="Button" parent="BulletinBoard Menu/VBoxContainer/HBoxContainer" unique_id=2102036141]
+texture_filter = 1
 layout_mode = 2
 size_flags_horizontal = 3
-size_flags_vertical = 17
+theme_override_colors/font_color = Color(0.9340804, 0.9340805, 0.9340802, 1)
+theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(0.90359825, 0.90359825, 0.9035982, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/icon_normal_color = Color(1, 0.8352941, 0.78431374, 1)
+theme_override_colors/icon_focus_color = Color(1, 0.8352941, 0.78431374, 1)
+theme_override_colors/icon_pressed_color = Color(1, 0.7697882, 0.697562, 1)
+theme_override_colors/icon_hover_color = Color(1, 0.8352941, 0.78431374, 1)
+theme_override_colors/icon_hover_pressed_color = Color(1, 0.8352941, 0.78431374, 1)
+theme_override_fonts/font = ExtResource("2_ktti3")
+text = "BUY"
+icon = ExtResource("8_7dvkv")
+flat = true
+icon_alignment = 1
 
 [node name="HBoxContainer2" type="HBoxContainer" parent="BulletinBoard Menu/VBoxContainer" unique_id=133119345]
 layout_mode = 2
@@ -206,13 +311,71 @@ layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 1
 size_flags_stretch_ratio = 2.0
-text = "Auto-click
-Upgrade"
+theme_override_fonts/font = ExtResource("2_ktti3")
+theme_override_font_sizes/font_size = 20
+text = "Auto-click"
+horizontal_alignment = 1
+vertical_alignment = 1
 
-[node name="Button" type="Button" parent="BulletinBoard Menu/VBoxContainer/HBoxContainer2" unique_id=788898616]
+[node name="Button" type="Button" parent="BulletinBoard Menu/VBoxContainer/HBoxContainer2" unique_id=1875139501]
+texture_filter = 1
 layout_mode = 2
 size_flags_horizontal = 3
-size_flags_vertical = 17
+theme_override_colors/font_color = Color(0.9340804, 0.9340805, 0.9340802, 1)
+theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(0.90359825, 0.90359825, 0.9035982, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/icon_normal_color = Color(1, 0.8352941, 0.78431374, 1)
+theme_override_colors/icon_focus_color = Color(1, 0.8352941, 0.78431374, 1)
+theme_override_colors/icon_pressed_color = Color(1, 0.76862746, 0.69803923, 1)
+theme_override_colors/icon_hover_color = Color(1, 0.8352941, 0.78431374, 1)
+theme_override_colors/icon_hover_pressed_color = Color(1, 0.8352941, 0.78431374, 1)
+theme_override_fonts/font = ExtResource("2_ktti3")
+text = "BUY"
+icon = ExtResource("8_7dvkv")
+flat = true
+icon_alignment = 1
+
+[node name="HBoxContainer3" type="HBoxContainer" parent="BulletinBoard Menu/VBoxContainer" unique_id=807992920]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 2.0
+
+[node name="TextureRect" type="TextureRect" parent="BulletinBoard Menu/VBoxContainer/HBoxContainer3" unique_id=2029827259]
+layout_mode = 2
+size_flags_horizontal = 3
+texture = ExtResource("2_x4jx1")
+expand_mode = 1
+
+[node name="Label" type="Label" parent="BulletinBoard Menu/VBoxContainer/HBoxContainer3" unique_id=1141429493]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+size_flags_stretch_ratio = 2.0
+theme_override_fonts/font = ExtResource("2_ktti3")
+theme_override_font_sizes/font_size = 20
+text = "Invite Click"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Button" type="Button" parent="BulletinBoard Menu/VBoxContainer/HBoxContainer3" unique_id=454956521]
+texture_filter = 1
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.9340804, 0.9340805, 0.9340802, 1)
+theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(0.90359825, 0.90359825, 0.9035982, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/icon_normal_color = Color(1, 0.8352941, 0.78431374, 1)
+theme_override_colors/icon_focus_color = Color(1, 0.8352941, 0.78431374, 1)
+theme_override_colors/icon_pressed_color = Color(1, 0.76862746, 0.69803923, 1)
+theme_override_colors/icon_hover_color = Color(1, 0.8352941, 0.78431374, 1)
+theme_override_colors/icon_hover_pressed_color = Color(1, 0.8352941, 0.78431374, 1)
+theme_override_fonts/font = ExtResource("2_ktti3")
+text = "BUY"
+icon = ExtResource("8_7dvkv")
+flat = true
+icon_alignment = 1
 
 [node name="TO-DO Button" type="Button" parent="." unique_id=1326210008]
 texture_filter = 1
@@ -280,6 +443,9 @@ offset_right = 240.0
 offset_bottom = 107.0
 text = "Exit"
 
+[connection signal="pressed" from="BulletinBoard Menu/VBoxContainer/HBoxContainer/Button" to="." method="money_click_upgrade"]
+[connection signal="pressed" from="BulletinBoard Menu/VBoxContainer/HBoxContainer2/Button" to="." method="auto_click_upgrade"]
+[connection signal="pressed" from="BulletinBoard Menu/VBoxContainer/HBoxContainer3/Button" to="." method="invite_click_upgrade"]
 [connection signal="pressed" from="TO-DO Button" to="." method="_on_todo_button_pressed"]
 [connection signal="pressed" from="Pause Button" to="." method="_on_pause_button_pressed"]
 [connection signal="pressed" from="Pause Menu/Resume Button" to="." method="_on_resume_button_pressed"]

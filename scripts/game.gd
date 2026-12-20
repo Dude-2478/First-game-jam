@@ -18,14 +18,15 @@ var time_of_day := true:
 
 var cash : int = 0:
 	set(value):
-		if value < 0:
-			cash = 0
-		else:
-			cash = value
+		#if value < 0:
+		#	cash = 0
+		#else:
+		cash = value
 		
 		UI.set('cash', cash)
 
 var click_strength : int = 1
+var auto_click_strength : int = 0
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
@@ -44,3 +45,22 @@ func money_update(value, position):
 	click_vfx.position =  position + Vector2(randf_range(-20.0,20.0), randf_range(-20.0,20.0))
 	click_vfx.set('pay_off', value)
 	vfx.add_child(click_vfx)
+
+
+func _on_ui_auto_click_upgrade_s(cost) -> void:
+	cash -= cost
+	if auto_click_strength > 0:
+		auto_click_strength += 1
+	else:
+		auto_click_strength += 1
+		$"AutoClick timer".start()
+
+func _on_ui_money_click_upgrade_s(cost) -> void:
+	cash -= cost
+	click_strength += 1
+
+func _on_ui_invite_click_upgrade_s(cost: Variant) -> void:
+	cash -= cost
+
+func _on_auto_click_timer_timeout() -> void:
+	money_update(auto_click_strength, Vector2(randi_range(212,428),randi_range(264,328)))

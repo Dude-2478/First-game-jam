@@ -1,0 +1,375 @@
+[gd_scene format=3 uid="uid://cf6promqec8b5"]
+
+[ext_resource type="Script" uid="uid://bh4tby2ryctu1" path="res://scripts/ui.gd" id="1_nt7q6"]
+[ext_resource type="Texture2D" uid="uid://bk5ehk2x3rhas" path="res://textures/To-Do list.png" id="2_gdt2y"]
+[ext_resource type="FontFile" uid="uid://c6b5qntq1m3v7" path="res://fonts/BoldPixels.ttf" id="2_ktti3"]
+[ext_resource type="Texture2D" uid="uid://d257ffddlidy4" path="res://icon.svg" id="2_x4jx1"]
+[ext_resource type="Texture2D" uid="uid://d3folkpiq37va" path="res://textures/money_sign.png" id="3_p7vwb"]
+[ext_resource type="Texture2D" uid="uid://do7v75dkcy804" path="res://textures/Advert_poster_mmenu.png" id="5_ktti3"]
+[ext_resource type="Texture2D" uid="uid://stjxyx65a5kd" path="res://textures/Pause Icon.png" id="6_8dubc"]
+[ext_resource type="Texture2D" uid="uid://ceed15rqfw3a6" path="res://textures/BuyButton.png" id="6_cgfq5"]
+[ext_resource type="Texture2D" uid="uid://b3pi3qj4ufhl6" path="res://textures/Bulletin_board_menu.png" id="7_cgfq5"]
+[ext_resource type="Texture2D" uid="uid://bchxajysh0jkv" path="res://textures/BuyButton2.png" id="8_7dvkv"]
+
+[sub_resource type="InputEventKey" id="InputEventKey_p7vwb"]
+device = -1
+keycode = 4194305
+
+[sub_resource type="Shortcut" id="Shortcut_0tnpc"]
+events = [SubResource("InputEventKey_p7vwb")]
+
+[node name="UI" type="Control" unique_id=1253470048]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_nt7q6")
+
+[node name="Cash counter" type="HBoxContainer" parent="." unique_id=1886410346]
+layout_mode = 0
+offset_left = 33.0
+offset_right = 83.0
+offset_bottom = 33.0
+
+[node name="Money!!!" type="Label" parent="Cash counter" unique_id=315522730]
+texture_filter = 1
+layout_mode = 2
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.85882354)
+theme_override_fonts/font = ExtResource("2_ktti3")
+theme_override_font_sizes/font_size = 24
+text = "0"
+horizontal_alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="Cash counter" unique_id=1333575612]
+texture_filter = 1
+layout_mode = 2
+texture = ExtResource("3_p7vwb")
+stretch_mode = 3
+
+[node name="TO-DO" type="PanelContainer" parent="." unique_id=1101359928]
+visible = false
+layout_mode = 1
+anchors_preset = 13
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -120.0
+offset_top = 20.0
+offset_right = 120.0
+offset_bottom = -20.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TextureRect" type="TextureRect" parent="TO-DO" unique_id=1703702317]
+layout_mode = 2
+texture = ExtResource("2_x4jx1")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="TO-DO" unique_id=997826022]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="TO-DO/VBoxContainer" unique_id=1302166326]
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="TO-DO/VBoxContainer/HBoxContainer" unique_id=1221875510]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="TO-DO/VBoxContainer/HBoxContainer" unique_id=487571615]
+layout_mode = 2
+
+[node name="Advert Menu" type="PanelContainer" parent="." unique_id=1122397247]
+visible = false
+self_modulate = Color(1, 1, 1, 0)
+texture_filter = 1
+layout_mode = 0
+offset_left = 200.0
+offset_top = 30.0
+offset_right = 440.0
+offset_bottom = 330.0
+
+[node name="TextureRect" type="TextureRect" parent="Advert Menu" unique_id=1491773129]
+layout_mode = 2
+texture = ExtResource("5_ktti3")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Advert Menu" unique_id=1969057031]
+custom_minimum_size = Vector2(230, 280)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="Label" type="Label" parent="Advert Menu/VBoxContainer" unique_id=2053780223]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.47639728, 0.30299634, 1)
+theme_override_fonts/font = ExtResource("2_ktti3")
+theme_override_font_sizes/font_size = 64
+text = "GOODS"
+horizontal_alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Advert Menu/VBoxContainer" unique_id=1729574176]
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="Advert Menu/VBoxContainer/HBoxContainer" unique_id=1079632421]
+layout_mode = 2
+size_flags_horizontal = 6
+texture = ExtResource("2_x4jx1")
+expand_mode = 2
+stretch_mode = 4
+
+[node name="Label" type="Label" parent="Advert Menu/VBoxContainer/HBoxContainer" unique_id=1532863050]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(1, 0.4745098, 0.3019608, 1)
+theme_override_fonts/font = ExtResource("2_ktti3")
+theme_override_font_sizes/font_size = 24
+text = "FLOPPY DISK"
+horizontal_alignment = 1
+
+[node name="Button" type="Button" parent="Advert Menu/VBoxContainer/HBoxContainer" unique_id=372339520]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.9340804, 0.9340805, 0.9340802, 1)
+theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(0.90359825, 0.90359825, 0.9035982, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/icon_normal_color = Color(1, 0.8352941, 0.78431374, 1)
+theme_override_colors/icon_focus_color = Color(1, 0.8352941, 0.78431374, 1)
+theme_override_colors/icon_pressed_color = Color(1, 0.70666957, 0.6159891, 1)
+theme_override_colors/icon_hover_color = Color(1, 0.8352941, 0.78431374, 1)
+theme_override_colors/icon_hover_pressed_color = Color(1, 0.8352941, 0.78431374, 1)
+theme_override_fonts/font = ExtResource("2_ktti3")
+text = "BUY"
+icon = ExtResource("6_cgfq5")
+flat = true
+icon_alignment = 1
+
+[node name="BulletinBoard Menu" type="PanelContainer" parent="." unique_id=73013643]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -120.0
+offset_top = -110.0
+offset_right = 120.0
+offset_bottom = 110.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TextureRect" type="TextureRect" parent="BulletinBoard Menu" unique_id=377079231]
+texture_filter = 1
+layout_mode = 2
+texture = ExtResource("7_cgfq5")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="BulletinBoard Menu" unique_id=1959124625]
+custom_minimum_size = Vector2(228, 200)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="Label" type="Label" parent="BulletinBoard Menu/VBoxContainer" unique_id=503222619]
+layout_mode = 2
+size_flags_vertical = 0
+theme_override_fonts/font = ExtResource("2_ktti3")
+theme_override_font_sizes/font_size = 32
+text = "UPGRADES"
+horizontal_alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="BulletinBoard Menu/VBoxContainer" unique_id=1430507774]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 2.0
+
+[node name="TextureRect" type="TextureRect" parent="BulletinBoard Menu/VBoxContainer/HBoxContainer" unique_id=1248899334]
+layout_mode = 2
+size_flags_horizontal = 3
+texture = ExtResource("2_x4jx1")
+expand_mode = 1
+
+[node name="Label" type="Label" parent="BulletinBoard Menu/VBoxContainer/HBoxContainer" unique_id=312073260]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+size_flags_stretch_ratio = 2.0
+theme_override_fonts/font = ExtResource("2_ktti3")
+theme_override_font_sizes/font_size = 20
+text = "Money Click"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Button" type="Button" parent="BulletinBoard Menu/VBoxContainer/HBoxContainer" unique_id=2102036141]
+texture_filter = 1
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.9340804, 0.9340805, 0.9340802, 1)
+theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(0.90359825, 0.90359825, 0.9035982, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/icon_normal_color = Color(1, 0.8352941, 0.78431374, 1)
+theme_override_colors/icon_focus_color = Color(1, 0.8352941, 0.78431374, 1)
+theme_override_colors/icon_pressed_color = Color(1, 0.7697882, 0.697562, 1)
+theme_override_colors/icon_hover_color = Color(1, 0.8352941, 0.78431374, 1)
+theme_override_colors/icon_hover_pressed_color = Color(1, 0.8352941, 0.78431374, 1)
+theme_override_fonts/font = ExtResource("2_ktti3")
+text = "BUY"
+icon = ExtResource("8_7dvkv")
+flat = true
+icon_alignment = 1
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="BulletinBoard Menu/VBoxContainer" unique_id=133119345]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 2.0
+
+[node name="TextureRect" type="TextureRect" parent="BulletinBoard Menu/VBoxContainer/HBoxContainer2" unique_id=1790170144]
+layout_mode = 2
+size_flags_horizontal = 3
+texture = ExtResource("2_x4jx1")
+expand_mode = 1
+
+[node name="Label" type="Label" parent="BulletinBoard Menu/VBoxContainer/HBoxContainer2" unique_id=1538651358]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+size_flags_stretch_ratio = 2.0
+theme_override_fonts/font = ExtResource("2_ktti3")
+theme_override_font_sizes/font_size = 20
+text = "Auto-click"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Button" type="Button" parent="BulletinBoard Menu/VBoxContainer/HBoxContainer2" unique_id=1875139501]
+texture_filter = 1
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.9340804, 0.9340805, 0.9340802, 1)
+theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(0.90359825, 0.90359825, 0.9035982, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/icon_normal_color = Color(1, 0.8352941, 0.78431374, 1)
+theme_override_colors/icon_focus_color = Color(1, 0.8352941, 0.78431374, 1)
+theme_override_colors/icon_pressed_color = Color(1, 0.76862746, 0.69803923, 1)
+theme_override_colors/icon_hover_color = Color(1, 0.8352941, 0.78431374, 1)
+theme_override_colors/icon_hover_pressed_color = Color(1, 0.8352941, 0.78431374, 1)
+theme_override_fonts/font = ExtResource("2_ktti3")
+text = "BUY"
+icon = ExtResource("8_7dvkv")
+flat = true
+icon_alignment = 1
+
+[node name="HBoxContainer3" type="HBoxContainer" parent="BulletinBoard Menu/VBoxContainer" unique_id=807992920]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 2.0
+
+[node name="TextureRect" type="TextureRect" parent="BulletinBoard Menu/VBoxContainer/HBoxContainer3" unique_id=2029827259]
+layout_mode = 2
+size_flags_horizontal = 3
+texture = ExtResource("2_x4jx1")
+expand_mode = 1
+
+[node name="Label" type="Label" parent="BulletinBoard Menu/VBoxContainer/HBoxContainer3" unique_id=1141429493]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+size_flags_stretch_ratio = 2.0
+theme_override_fonts/font = ExtResource("2_ktti3")
+theme_override_font_sizes/font_size = 20
+text = "Invite Click"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Button" type="Button" parent="BulletinBoard Menu/VBoxContainer/HBoxContainer3" unique_id=454956521]
+texture_filter = 1
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.9340804, 0.9340805, 0.9340802, 1)
+theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(0.90359825, 0.90359825, 0.9035982, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/icon_normal_color = Color(1, 0.8352941, 0.78431374, 1)
+theme_override_colors/icon_focus_color = Color(1, 0.8352941, 0.78431374, 1)
+theme_override_colors/icon_pressed_color = Color(1, 0.76862746, 0.69803923, 1)
+theme_override_colors/icon_hover_color = Color(1, 0.8352941, 0.78431374, 1)
+theme_override_colors/icon_hover_pressed_color = Color(1, 0.8352941, 0.78431374, 1)
+theme_override_fonts/font = ExtResource("2_ktti3")
+text = "BUY"
+icon = ExtResource("8_7dvkv")
+flat = true
+icon_alignment = 1
+
+[node name="TO-DO Button" type="Button" parent="." unique_id=1326210008]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -40.0
+offset_bottom = 40.0
+grow_horizontal = 0
+theme_override_colors/icon_disabled_color = Color(1, 1, 1, 1)
+icon = ExtResource("2_gdt2y")
+flat = true
+
+[node name="Pause Button" type="Button" parent="." unique_id=79955923]
+texture_filter = 1
+layout_mode = 1
+offset_right = 16.0
+offset_bottom = 16.0
+shortcut = SubResource("Shortcut_0tnpc")
+shortcut_feedback = false
+shortcut_in_tooltip = false
+icon = ExtResource("6_8dubc")
+flat = true
+
+[node name="Pause Menu" type="Panel" parent="." unique_id=128229907]
+process_mode = 3
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -120.0
+offset_top = -150.0
+offset_right = 120.0
+offset_bottom = 150.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="Pause Menu" unique_id=1785927281]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 45.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 32
+text = "Paused"
+horizontal_alignment = 1
+
+[node name="Resume Button" type="Button" parent="Pause Menu" unique_id=119745559]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 45.0
+offset_bottom = 76.0
+grow_horizontal = 2
+text = "Resume"
+
+[node name="Leave Button" type="Button" parent="Pause Menu" unique_id=1545198863]
+layout_mode = 0
+offset_top = 76.0
+offset_right = 240.0
+offset_bottom = 107.0
+text = "Exit"
+
+[connection signal="pressed" from="BulletinBoard Menu/VBoxContainer/HBoxContainer/Button" to="." method="money_click_upgrade"]
+[connection signal="pressed" from="BulletinBoard Menu/VBoxContainer/HBoxContainer2/Button" to="." method="auto_click_upgrade"]
+[connection signal="pressed" from="BulletinBoard Menu/VBoxContainer/HBoxContainer3/Button" to="." method="invite_click_upgrade"]
+[connection signal="pressed" from="TO-DO Button" to="." method="_on_todo_button_pressed"]
+[connection signal="pressed" from="Pause Button" to="." method="_on_pause_button_pressed"]
+[connection signal="pressed" from="Pause Menu/Resume Button" to="." method="_on_resume_button_pressed"]
+[connection signal="pressed" from="Pause Menu/Leave Button" to="." method="_on_leave_button_pressed"]

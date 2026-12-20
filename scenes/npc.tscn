@@ -119,6 +119,7 @@ texture = ExtResource("7_hwkja")
 
 [node name="MoneySign2" type="TextureRect" parent="." unique_id=457451218]
 visible = false
+y_sort_enabled = true
 texture_filter = 1
 offset_left = -50.000004
 offset_top = -68.0
