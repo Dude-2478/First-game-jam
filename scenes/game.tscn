@@ -11,10 +11,34 @@
 [ext_resource type="Script" uid="uid://cy5lilb75uomf" path="res://scripts/npc_spawner.gd" id="6_0tnpc"]
 [ext_resource type="PackedScene" uid="uid://cs4u57e5pvl0d" path="res://scenes/advert_poster.tscn" id="8_vtaks"]
 [ext_resource type="PackedScene" uid="uid://cx3w3orarlgm3" path="res://scenes/door.tscn" id="9_kvpfn"]
+[ext_resource type="Texture2D" uid="uid://dvnvlj6sd4u2k" path="res://textures/Door_openandclose_test.png" id="10_kvuet"]
+[ext_resource type="Texture2D" uid="uid://d257ffddlidy4" path="res://icon.svg" id="12_dinhu"]
 
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_0tnpc"]
 blend_mode = 1
 light_mode = 1
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uvdjg"]
+atlas = ExtResource("10_kvuet")
+region = Rect2(0, 0, 27, 35)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_83dcw"]
+atlas = ExtResource("10_kvuet")
+region = Rect2(27, 0, 27, 35)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_cgfq5"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_uvdjg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_83dcw")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
 
 [sub_resource type="Animation" id="Animation_vtaks"]
 length = 0.001
@@ -102,12 +126,13 @@ position = Vector2(387, 303)
 
 [node name="Door" parent="Interactable" unique_id=885894972 instance=ExtResource("9_kvpfn")]
 position = Vector2(292, 272)
+sprite_frames = SubResource("SpriteFrames_cgfq5")
+frame_progress = 0.0
 
 [node name="NPCSpawner" type="Node2D" parent="." unique_id=54622745]
 process_mode = 1
 z_index = 1
 script = ExtResource("6_0tnpc")
-level = 1
 
 [node name="Timer" type="Timer" parent="NPCSpawner" unique_id=568230236]
 wait_time = 3.0
@@ -116,9 +141,12 @@ autostart = true
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=988379909]
 
 [node name="UI" parent="CanvasLayer" unique_id=1253470048 instance=ExtResource("2_yqjtg")]
+item_1_texture = ExtResource("12_dinhu")
+item_1_name = "FLOPPY DISK"
+max_item_1_level = 2
 max_click_level = 3
-max_invite_level = 2
-max_auto_click_level = 3
+max_invite_level = 1
+max_auto_click_level = 2
 metadata/_edit_lock_ = true
 
 [node name="VFX" type="Node" parent="CanvasLayer" unique_id=1447174170]
@@ -141,5 +169,6 @@ wait_time = 0.5
 [connection signal="disable" from="CanvasLayer/UI" to="Interactable/BulletinBoard" method="_on_ui_disable"]
 [connection signal="invite_click_upgrade_s" from="CanvasLayer/UI" to="." method="_on_ui_invite_click_upgrade_s"]
 [connection signal="invite_click_upgrade_s" from="CanvasLayer/UI" to="NPCSpawner" method="_on_ui_invite_click_upgrade_s"]
+[connection signal="item_1_upgrade_s" from="CanvasLayer/UI" to="NPCSpawner" method="_on_ui_item_1_upgrade_s"]
 [connection signal="money_click_upgrade_s" from="CanvasLayer/UI" to="." method="_on_ui_money_click_upgrade_s"]
 [connection signal="timeout" from="AutoClick timer" to="." method="_on_auto_click_timer_timeout"]

@@ -2,13 +2,14 @@ extends AnimatedSprite2D
 
 signal purchase(valuable, position)
 
-var interest: int = 0
-var max_interest: int
+var interest: float = 0
+var max_interest: float
 var SPEED: int
 var valuable: int
 var rich : bool
 var evil : bool
-var charisma : int = 1
+var charisma : float = 1
+var multiplier : float = 1.0
 var clickable : bool:
 	set(value):
 		clickable = value
@@ -17,29 +18,29 @@ var clickable : bool:
 func _ready():
 	if evil:
 		$AngrySign.visible = true
-		max_interest = 0
-		valuable = randi_range(-40, -20)
+		max_interest = 0.0
+		valuable = int(randi_range(-40, -20) * multiplier)
 		SPEED = randi_range(175, 250)
 		clickable = false
 	elif rich:
 		$MoneySign.visible = true
 		$MoneySign2.visible = true
 		clickable = true
-		valuable = randi_range(40, 60)
-		max_interest = randi_range(8,12)
+		valuable = int(randi_range(40, 60) * multiplier)
+		max_interest = randf_range(8,12)
 		SPEED = randi_range(100, 125)
 		$TextureProgressBar.max_value = max_interest
 	else:
 		var procent = randf_range(0, 1)
 		if procent > 0.1:
 			$MoneySign.visible = true
-			valuable = randi_range(15, 20)
-			max_interest = randi_range(8,12)
+			valuable = int(randi_range(15, 20) * multiplier)
+			max_interest = randf_range(8,12)
 			clickable = true
 			$TextureProgressBar.max_value = max_interest
 			SPEED = randi_range(100, 150)
 		elif procent > 0.6:
-			valuable = randi_range(8, 12)
+			valuable = int(randi_range(8, 12) * multiplier)
 			max_interest = 0
 			clickable = false
 			SPEED = randi_range(100, 175)

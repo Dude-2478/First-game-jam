@@ -4,7 +4,7 @@ signal disable(state:bool)
 signal money_click_upgrade_s(cost)
 signal auto_click_upgrade_s(cost)
 signal invite_click_upgrade_s(cost)
-
+signal item_1_upgrade_s()
 @onready var money_label := $"Cash counter/Money!!!"
 @onready var TO_DO_list := $"TO-DO"
 @onready var TO_DO_button := $"TO-DO Button"
@@ -12,6 +12,12 @@ signal invite_click_upgrade_s(cost)
 @onready var pause_button: Button = $"Pause Button"
 @onready var pause_menu: Panel = $"Pause Menu"
 @onready var advert_menu: PanelContainer = $"Advert Menu"
+
+@export var item_1_texture : Texture2D
+@export var item_1_name : String
+
+var item_1_level : int = 0
+@export var max_item_1_level : int
 
 var cash := 0:
 	set(value):
@@ -26,6 +32,10 @@ var auto_click_level:int = 0
 @export var max_invite_level:int
 @export var max_auto_click_level:int
 
+func _ready():
+	$"Advert Menu/VBoxContainer/HBoxContainer/TextureRect".texture = item_1_texture
+	$"Advert Menu/VBoxContainer/HBoxContainer/VBoxContainer2/Label".text = item_1_name
+	
 func _on_todo_button_pressed() -> void:
 	TO_DO_list.show()
 	
@@ -69,24 +79,48 @@ func _on_advert_menu_pressed():
 
 
 func money_click_upgrade() -> void:
-	if cash >= 5 * (10**click_level):
+	if cash >= 5 * (10**click_level) and click_level != max_click_level:
 		money_click_upgrade_s.emit(5 * 10**click_level)
 		click_level += 1
+		if click_level != max_click_level:
+			$"BulletinBoard Menu/VBoxContainer/MoneyClick/VBoxContainer2/Label".text = 'Cost:'+ str(5 * 10**click_level)
+		else:
+			$"BulletinBoard Menu/VBoxContainer/MoneyClick/VBoxContainer2/Label".text = 'MAX'
 	else:
 		pass #play sound
 
 
 func auto_click_upgrade() -> void:
-	if cash >= 5 * (10**auto_click_level):
-		auto_click_upgrade_s.emit(5 * 10**auto_click_level)
+	if cash >= 10 * (10**auto_click_level) and auto_click_level != max_auto_click_level:
+		auto_click_upgrade_s.emit(10 * 10**auto_click_level)
 		auto_click_level += 1
+		if auto_click_level != max_auto_click_level:
+			$"BulletinBoard Menu/VBoxContainer/AutoClick/VBoxContainer2/Label".text = 'Cost:'+ str(10 * 10**auto_click_level)
+		else:
+			$"BulletinBoard Menu/VBoxContainer/AutoClick/VBoxContainer2/Label".text = str('MAX')
 	else:
 		pass #play sound
 
 
 func invite_click_upgrade() -> void:
-	if cash >= 100 * (10**invite_level):
-		invite_click_upgrade_s.emit(5 * 10**invite_level)
+	if cash >= 50 * (10**invite_level) and invite_level != max_invite_level:
+		invite_click_upgrade_s.emit(50 * 10**invite_level)
 		invite_level += 1
+		if invite_level != max_invite_level:
+			$"BulletinBoard Menu/VBoxContainer/InviteClick/VBoxContainer2/Label".text = 'Cost:'+ str(50 * 10**invite_level)
+		else:
+			$"BulletinBoard Menu/VBoxContainer/InviteClick/VBoxContainer2/Label".text = 'MAX'
 	else:
 		pass #play sound
+
+
+func item_1_upgrade() -> void:
+	if cash >= 50 * 10**item_1_level and item_1_level != max_item_1_level:
+		get_parent().get_parent().set('cash', cash - 50 * 10**item_1_level)
+		item_1_upgrade_s.emit()
+		item_1_level += 1
+		if item_1_level != max_item_1_level:
+			$"Advert Menu/VBoxContainer/HBoxContainer/VBoxContainer/Label2".text = 'Cost:' + str(50 * 10**item_1_level)
+		else:
+			$"Advert Menu/VBoxContainer/HBoxContainer/VBoxContainer/Label2".text = 'MAX'
+		
