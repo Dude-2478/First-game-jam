@@ -9,6 +9,8 @@
 [ext_resource type="Texture2D" uid="uid://ceed15rqfw3a6" path="res://textures/BuyButton.png" id="6_cgfq5"]
 [ext_resource type="Texture2D" uid="uid://b3pi3qj4ufhl6" path="res://textures/Bulletin_board_menu.png" id="7_cgfq5"]
 [ext_resource type="Texture2D" uid="uid://bchxajysh0jkv" path="res://textures/BuyButton2.png" id="8_7dvkv"]
+[ext_resource type="Texture2D" uid="uid://bdgcvexapojcd" path="res://textures/Pause_Menu.png" id="10_7dvkv"]
+[ext_resource type="Texture2D" uid="uid://bd7pi8u427yui" path="res://textures/Resume_Button.png" id="11_vdcm2"]
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_kvpfn"]
 load_path = "res://.godot/imported/Advert_poster_mmenu.png-e538f773551cabbaaf8dea6a5513e631.ctex"
@@ -83,6 +85,7 @@ layout_mode = 2
 layout_mode = 2
 
 [node name="Advert Menu" type="PanelContainer" parent="." unique_id=1122397247]
+visible = false
 self_modulate = Color(1, 1, 1, 0)
 texture_filter = 1
 layout_mode = 0
@@ -169,6 +172,7 @@ text = "Cost:50"
 horizontal_alignment = 1
 
 [node name="BulletinBoard Menu" type="PanelContainer" parent="." unique_id=73013643]
+visible = false
 self_modulate = Color(1, 1, 1, 0)
 layout_mode = 1
 anchors_preset = 8
@@ -427,6 +431,7 @@ flat = true
 [node name="Pause Menu" type="Panel" parent="." unique_id=128229907]
 process_mode = 3
 visible = false
+self_modulate = Color(1, 1, 1, 0)
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -440,31 +445,103 @@ offset_bottom = 150.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Label" type="Label" parent="Pause Menu" unique_id=1785927281]
+[node name="TextureRect" type="TextureRect" parent="Pause Menu" unique_id=1174599330]
+texture_filter = 1
 layout_mode = 1
-anchors_preset = 10
+anchors_preset = 15
 anchor_right = 1.0
-offset_bottom = 45.0
+anchor_bottom = 1.0
 grow_horizontal = 2
-theme_override_font_sizes/font_size = 32
+grow_vertical = 2
+texture = ExtResource("10_7dvkv")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Pause Menu" unique_id=1109938546]
+custom_maximum_size = Vector2(220, 280)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="Pause Menu/VBoxContainer" unique_id=1785927281]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_ktti3")
+theme_override_font_sizes/font_size = 48
 text = "Paused"
 horizontal_alignment = 1
 
-[node name="Resume Button" type="Button" parent="Pause Menu" unique_id=119745559]
-layout_mode = 1
-anchors_preset = 10
-anchor_right = 1.0
-offset_top = 45.0
-offset_bottom = 76.0
-grow_horizontal = 2
+[node name="Resume Button" type="Button" parent="Pause Menu/VBoxContainer" unique_id=119745559]
+texture_filter = 1
+layout_mode = 2
+theme_override_colors/icon_normal_color = Color(0.74138474, 0.7413847, 0.74138457, 1)
+theme_override_colors/icon_focus_color = Color(0.7411765, 0.7411765, 0.7411765, 1)
+theme_override_colors/icon_pressed_color = Color(0.7411765, 0.7411765, 0.7411765, 1)
+theme_override_colors/icon_hover_color = Color(0.7411765, 0.7411765, 0.7411765, 1)
+theme_override_colors/icon_hover_pressed_color = Color(0.7411765, 0.7411765, 0.7411765, 1)
+theme_override_constants/h_separation = 0
+theme_override_fonts/font = ExtResource("2_ktti3")
 text = "Resume"
+icon = ExtResource("11_vdcm2")
+flat = true
+icon_alignment = 1
 
-[node name="Leave Button" type="Button" parent="Pause Menu" unique_id=1545198863]
-layout_mode = 0
-offset_top = 76.0
-offset_right = 240.0
-offset_bottom = 107.0
+[node name="Label2" type="Label" parent="Pause Menu/VBoxContainer" unique_id=1184255161]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_ktti3")
+theme_override_font_sizes/font_size = 24
+text = "Settings:"
+horizontal_alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Pause Menu/VBoxContainer" unique_id=955891536]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Pause Menu/VBoxContainer/HBoxContainer" unique_id=230283515]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_ktti3")
+text = "Volume:"
+
+[node name="HSlider" type="HSlider" parent="Pause Menu/VBoxContainer/HBoxContainer" unique_id=917696991]
+layout_mode = 2
+size_flags_horizontal = 3
+value = 100.0
+scrollable = false
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="Pause Menu/VBoxContainer" unique_id=414629848]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Pause Menu/VBoxContainer/HBoxContainer2" unique_id=1948265321]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_ktti3")
+text = "Resolution:"
+
+[node name="OptionButton" type="OptionButton" parent="Pause Menu/VBoxContainer/HBoxContainer2" unique_id=1807498275]
+layout_mode = 2
+selected = 4
+item_count = 5
+popup/item_0/text = "Full window"
+popup/item_0/id = 0
+popup/item_1/text = "1920 x 1080"
+popup/item_1/id = 1
+popup/item_2/text = "1600 x 900"
+popup/item_2/id = 2
+popup/item_3/text = "1280 x 720"
+popup/item_3/id = 3
+popup/item_4/text = "640 x 360"
+popup/item_4/id = 4
+
+[node name="Leave Button" type="Button" parent="Pause Menu/VBoxContainer" unique_id=1545198863]
+layout_mode = 2
+theme_override_colors/icon_normal_color = Color(0.7411765, 0.7411765, 0.7411765, 1)
+theme_override_colors/icon_focus_color = Color(0.7411765, 0.7411765, 0.7411765, 1)
+theme_override_colors/icon_pressed_color = Color(0.7411765, 0.7411765, 0.7411765, 1)
+theme_override_colors/icon_hover_color = Color(0.7411765, 0.7411765, 0.7411765, 1)
+theme_override_colors/icon_hover_pressed_color = Color(0.7411765, 0.7411765, 0.7411765, 1)
+theme_override_fonts/font = ExtResource("2_ktti3")
 text = "Exit"
+icon = ExtResource("11_vdcm2")
+flat = true
+icon_alignment = 1
 
 [connection signal="pressed" from="Advert Menu/VBoxContainer/HBoxContainer/VBoxContainer/Button" to="." method="item_1_upgrade"]
 [connection signal="pressed" from="BulletinBoard Menu/VBoxContainer/MoneyClick/VBoxContainer2/Button" to="." method="money_click_upgrade"]
@@ -472,5 +549,7 @@ text = "Exit"
 [connection signal="pressed" from="BulletinBoard Menu/VBoxContainer/InviteClick/VBoxContainer2/Button" to="." method="invite_click_upgrade"]
 [connection signal="pressed" from="TO-DO Button" to="." method="_on_todo_button_pressed"]
 [connection signal="pressed" from="Pause Button" to="." method="_on_pause_button_pressed"]
-[connection signal="pressed" from="Pause Menu/Resume Button" to="." method="_on_resume_button_pressed"]
-[connection signal="pressed" from="Pause Menu/Leave Button" to="." method="_on_leave_button_pressed"]
+[connection signal="pressed" from="Pause Menu/VBoxContainer/Resume Button" to="." method="_on_resume_button_pressed"]
+[connection signal="drag_ended" from="Pause Menu/VBoxContainer/HBoxContainer/HSlider" to="." method="_on_h_slider_drag_ended"]
+[connection signal="item_selected" from="Pause Menu/VBoxContainer/HBoxContainer2/OptionButton" to="." method="_on_option_button_item_selected"]
+[connection signal="pressed" from="Pause Menu/VBoxContainer/Leave Button" to="." method="_on_leave_button_pressed"]

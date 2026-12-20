@@ -123,4 +123,23 @@ func item_1_upgrade() -> void:
 			$"Advert Menu/VBoxContainer/HBoxContainer/VBoxContainer/Label2".text = 'Cost:' + str(50 * 10**item_1_level)
 		else:
 			$"Advert Menu/VBoxContainer/HBoxContainer/VBoxContainer/Label2".text = 'MAX'
-		
+
+func _on_h_slider_drag_ended(value_changed: bool) -> void:
+	AudioServer.set_bus_volume_linear(0, value_changed)
+
+func _on_option_button_item_selected(index: int) -> void:
+	match index:
+		0:
+			DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN)
+		1:
+			DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED)
+			DisplayServer.window_set_size(Vector2i(1920,1080))
+		2:
+			DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED)
+			DisplayServer.window_set_size(Vector2i(1600, 900))
+		3:
+			DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED)
+			DisplayServer.window_set_size(Vector2i(1280,720))
+		4:
+			DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED)
+			DisplayServer.window_set_size(Vector2i(640,360))
