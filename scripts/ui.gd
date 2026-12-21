@@ -108,7 +108,7 @@ func _on_bulletin_board_pressed() -> void:
 	TO_DO_button.disabled = true
 
 func _on_leave_button_pressed() -> void:
-	get_tree().change_scene_to_file("res://scenes/main.tscn")
+	get_tree().change_scene("res://scenes/main.tscn")
 
 func _on_advert_menu_pressed():
 	advert_menu.show()
